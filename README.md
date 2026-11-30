@@ -16,13 +16,13 @@ Sovereign offline vault — committable encrypted secrets.
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
-[![npm](https://img.shields.io/npm/v/@b4n1%2fsecrets.svg)](https://www.npmjs.com/package/@b4n1%2fsecrets)
-[![npm downloads](https://img.shields.io/npm/dm/@b4n1%2fsecrets.svg)](https://www.npmjs.com/package/@b4n1%2fsecrets)
+[![npm](https://img.shields.io/npm/v/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
+[![npm downloads](https://img.shields.io/npm/dm/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
 [![NuGet](https://img.shields.io/nuget/v/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
 [![NuGet downloads](https://img.shields.io/nuget/dt/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-secrets.svg)](https://rubygems.org/gems/b4n1-secrets)
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-secrets.svg)](https://packagist.org/packages/b4n1/b4n1-secrets)
-[![Go Reference](https://pkg.go.dev/badge/github.com/b4n1-com/b4n1-secrets/sdks/go.svg)](https://pkg.go.dev/github.com/b4n1-com/b4n1-secrets/sdks/go)
+[![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-secrets/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-secrets/sdks/go)
 
 
 **b4n1-secrets** is a self-contained, offline-first secret vault. Every value is encrypted individually (XChaCha20-Poly1305 + Argon2id) and stored in a single YAML file (`secrets.enc.yaml`) that you commit to git. The passphrase never touches disk — it lives only in RAM via a daemon, and `close` wipes it.

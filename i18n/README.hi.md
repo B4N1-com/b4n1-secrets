@@ -9,11 +9,16 @@
 ![b4n1-secrets](b4n1secrets_presentation.png)
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
-[![PyPI](https://badge.fury.io/py/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
+[![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
+[![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
+[![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
 [![npm](https://img.shields.io/npm/v/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
+[![npm downloads](https://img.shields.io/npm/dm/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
 [![NuGet](https://img.shields.io/nuget/v/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
-[![RubyGems](https://badge.fury.io/rb/b4n1-secrets.svg)](https://rubygems.org/gems/b4n1-secrets)
+[![NuGet downloads](https://img.shields.io/nuget/dt/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
+[![RubyGems](https://img.shields.io/gem/v/b4n1-secrets.svg)](https://rubygems.org/gems/b4n1-secrets)
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-secrets.svg)](https://packagist.org/packages/b4n1/b4n1-secrets)
+[![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-secrets/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-secrets/sdks/go)
 
 
 **b4n1-secrets** एक स्व-निहित, ऑफ़लाइन-प्रथम गुप्त तिजोरी है। प्रत्येक मान को व्यक्तिगत रूप से एन्क्रिप्ट किया गया है (XChaCha20-Poly1305 + Argon2id) और एक YAML फ़ाइल में संग्रहीत किया गया है (`secrets.enc.yaml`) कि आप गिट के लिए प्रतिबद्ध हैं। पासफ़्रेज़ कभी भी डिस्क को नहीं छूता - यह केवल डेमॉन के माध्यम से रैम में रहता है, और `close` उसे पोंछ देता है.
