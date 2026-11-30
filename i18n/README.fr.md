@@ -10,7 +10,7 @@ Coffre-fort souverain hors ligne : secrets cryptés pouvant être validés.
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
 [![PyPI](https://badge.fury.io/py/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
-[![npm](https://img.shields.io/npm/v/@b4n1/secrets.svg)](https://www.npmjs.com/package/@b4n1/secrets)
+[![npm](https://img.shields.io/npm/v/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
 [![NuGet](https://img.shields.io/nuget/v/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
 [![RubyGems](https://badge.fury.io/rb/b4n1-secrets.svg)](https://rubygems.org/gems/b4n1-secrets)
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-secrets.svg)](https://packagist.org/packages/b4n1/b4n1-secrets)
@@ -25,7 +25,7 @@ Pas de SaaS. Pas de nuage. Pas de télémétrie. Un binaire natif, sept wrappers
 | Enregistrement | Langue | Emballer | Commande |
 |----------|----------|---------|---------|
 | PyPI | Python3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
-| npm | Noeud.js | @b4n1/secrets | `npm install @b4n1/secrets` |
+| npm | Noeud.js | b4n1-secrets | `npm install b4n1-secrets` |
 | NuGet | .NET/C# | b4n1-secrets | `dotnet add package b4n1-secrets` |
 | RubyGemmes | Rubis | b4n1-secrets | `gem install b4n1-secrets` |
 | Packagiste | PHP7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
@@ -45,7 +45,7 @@ print(client.list(".secrets"))
 
 ### Noeud.js
 ```javascript
-const { SecretsClient } = require('@b4n1/secrets');
+const { SecretsClient } = require('b4n1-secrets');
 const client = new SecretsClient();
 console.log(client.version());
 ```

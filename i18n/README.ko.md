@@ -10,7 +10,7 @@ Sovereign Offline Vault — 커밋 가능한 암호화된 비밀입니다.
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
 [![PyPI](https://badge.fury.io/py/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
-[![npm](https://img.shields.io/npm/v/@b4n1/secrets.svg)](https://www.npmjs.com/package/@b4n1/secrets)
+[![npm](https://img.shields.io/npm/v/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
 [![NuGet](https://img.shields.io/nuget/v/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
 [![RubyGems](https://badge.fury.io/rb/b4n1-secrets.svg)](https://rubygems.org/gems/b4n1-secrets)
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-secrets.svg)](https://packagist.org/packages/b4n1/b4n1-secrets)
@@ -25,7 +25,7 @@ SaaS가 없습니다. 클라우드가 없습니다. 원격 측정이 없습니�
 | 기재 | 언어 | 패키지 | 명령 |
 |----------|----------|---------|---------|
 | PyPI | 파이썬 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
-| npm | Node.js | @b4n1/기미 | `npm install @b4n1/secrets` |
+| npm | Node.js | @b4n1/기미 | `npm install b4n1-secrets` |
 | NuGet | .NET/C# | b4n1-secrets | `dotnet add package b4n1-secrets` |
 | RubyGems | 루비 | b4n1-secrets | `gem install b4n1-secrets` |
 | 포장 전문가 | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
@@ -45,7 +45,7 @@ print(client.list(".secrets"))
 
 ### Node.js
 ```javascript
-const { SecretsClient } = require('@b4n1/secrets');
+const { SecretsClient } = require('b4n1-secrets');
 const client = new SecretsClient();
 console.log(client.version());
 ```

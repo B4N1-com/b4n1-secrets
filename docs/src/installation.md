@@ -8,7 +8,7 @@ no compiler, no Rust toolchain, and no Python build step.
 | Registry | Language | Package | Command |
 |----------|----------|---------|---------|
 | PyPI | Python 3.8+ | `b4n1-secrets` | `pip install b4n1-secrets` |
-| npm | Node.js | `@b4n1/secrets` | `npm install @b4n1/secrets` |
+| npm | Node.js | `b4n1-secrets` | `npm install b4n1-secrets` |
 | NuGet | .NET / C# | `b4n1-secrets` | `dotnet add package b4n1-secrets` |
 | RubyGems | Ruby | `b4n1-secrets` | `gem install b4n1-secrets` |
 | Packagist | PHP 7.4+ | `b4n1/b4n1-secrets` | `composer require b4n1/b4n1-secrets` |

@@ -1,11 +1,11 @@
 # Node.js SDK
 
 ```bash
-npm install @b4n1/secrets
+npm install b4n1-secrets
 ```
 
 ```javascript
-const { SecretsClient } = require('@b4n1/secrets');
+const { SecretsClient } = require('b4n1-secrets');
 
 const client = new SecretsClient();
 console.log(client.version());
