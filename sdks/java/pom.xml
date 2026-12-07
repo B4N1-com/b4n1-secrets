@@ -5,18 +5,103 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.b4n1</groupId>
     <artifactId>b4n1-secrets</artifactId>
-    <version>0.1.5</version>
+    <version>0.1.6</version>
     <packaging>jar</packaging>
     <name>b4n1-secrets</name>
     <description>Sovereign offline vault — committable encrypted secrets</description>
+    <url>https://github.com/B4N1-com/b4n1-secrets</url>
     <licenses>
         <license>
             <name>Business Source License 1.1</name>
             <url>https://mariadb.com/bsl11/</url>
         </license>
     </licenses>
+    <developers>
+        <developer>
+            <name>Bani Montoya</name>
+            <email>banimontoya@gmail.com</email>
+            <organization>B4N1</organization>
+        </developer>
+    </developers>
+    <scm>
+        <url>https://github.com/B4N1-com/b4n1-secrets</url>
+        <connection>scm:git:https://github.com/B4N1-com/b4n1-secrets.git</connection>
+        <developerConnection>scm:git:https://github.com/B4N1-com/b4n1-secrets.git</developerConnection>
+    </scm>
     <properties>
         <maven.compiler.source>8</maven.compiler.source>
         <maven.compiler.target>8</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+    <distributionManagement>
+        <snapshotRepository>
+            <id>central</id>
+            <url>https://central.sonatype.com/repository/maven-snapshots/</url>
+        </snapshotRepository>
+        <repository>
+            <id>central</id>
+            <url>https://central.sonatype.com/repository/maven-releases/</url>
+        </repository>
+    </distributionManagement>
+      <build>
+    <!-- El motor viaja DENTRO del jar. Sin esta copia a target/classes el
+         artefacto publicado era un wrapper sin binario y el cliente ejecutaba
+         lo que hubiera en su PATH (medido por el install smoke, 2026-12-05). -->
+    <resources>
+      <resource>
+        <directory>${project.basedir}</directory>
+        <includes>
+          <include>bin/**</include>
+          <include>EULA.txt</include>
+          <include>LICENSE</include>
+        </includes>
+      </resource>
+    </resources>
+    <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-source-plugin</artifactId>
+                <version>3.2.1</version>
+                <executions>
+                    <execution>
+                        <id>attach-sources</id>
+                        <goals><goal>jar-no-fork</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-javadoc-plugin</artifactId>
+                <version>3.6.0</version>
+                <executions>
+                    <execution>
+                        <id>attach-javadocs</id>
+                        <goals><goal>jar</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-gpg-plugin</artifactId>
+                <version>3.1.0</version>
+                <executions>
+                    <execution>
+                        <id>sign-artifacts</id>
+                        <phase>verify</phase>
+                        <goals><goal>sign</goal></goals>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>org.sonatype.central</groupId>
+                <artifactId>central-publishing-maven-plugin</artifactId>
+                <version>0.11.0</version>
+                <extensions>true</extensions>
+                <configuration>
+                    <publishingServerId>central</publishingServerId>
+                    <autoPublish>true</autoPublish>
+                </configuration>
+            </plugin>
+        </plugins>
+    </build>
 </project>

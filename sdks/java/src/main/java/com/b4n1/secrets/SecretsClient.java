@@ -2,6 +2,9 @@ package com.b4n1.secrets;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 
 /**
  * b4n1-secrets SDK — sovereign offline vault, Java wrapper.
@@ -36,9 +39,33 @@ public class SecretsClient {
             name = arm ? "b4n1secrets-linux-arm64" : "b4n1secrets-linux-amd64";
         }
 
-        String bundled = System.getProperty("user.dir") + "/bin/" + name;
-        if (new File(bundled).isFile()) return bundled;
+        File bundled = extractBundled(name);
+        if (bundled != null) return bundled.getAbsolutePath();
         return "b4n1secrets";
+    }
+
+    /**
+     * Materialise the engine that travels inside the jar.
+     *
+     * <p>Resolving {@code bin/} against {@code user.dir} executed whatever
+     * {@code b4n1secrets} happened to be in the caller's directory, and for a
+     * consumer started anywhere else the engine simply was not there (measured
+     * by the install smoke: <em>Cannot run program ... No such file</em>).
+     */
+    private static File extractBundled(String name) {
+        try (InputStream in = SecretsClient.class.getResourceAsStream("/bin/" + name)) {
+            if (in == null) return null;
+            Path dir = Files.createTempDirectory("b4n1-secrets-");
+            Path out = dir.resolve(name);
+            Files.copy(in, out, StandardCopyOption.REPLACE_EXISTING);
+            File file = out.toFile();
+            file.setExecutable(true, true);
+            file.deleteOnExit();
+            dir.toFile().deleteOnExit();
+            return file;
+        } catch (IOException | RuntimeException e) {
+            return null;
+        }
     }
 
     /** Outcome of one command: exit code, both streams. */

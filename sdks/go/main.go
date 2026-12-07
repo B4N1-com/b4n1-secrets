@@ -29,9 +29,15 @@ func binaryPath() string {
 			name = "b4n1secrets-linux-arm64"
 		}
 	}
-	bundled := filepath.Join("bin", name)
-	if _, err := os.Stat(bundled); err == nil {
-		return bundled
+	// Next to THIS PACKAGE, not next to the caller's working directory: a
+	// relative "bin/..." was only found by the SDK's own tests (which cd into
+	// sdks/go) and fell through to PATH for every real consumer (same bug the
+	// install smoke found in b4n1-notary, 2026-12-05).
+	if _, file, _, ok := runtime.Caller(0); ok {
+		bundled := filepath.Join(filepath.Dir(file), "bin", name)
+		if _, err := os.Stat(bundled); err == nil {
+			return bundled
+		}
 	}
 	return "b4n1secrets"
 }

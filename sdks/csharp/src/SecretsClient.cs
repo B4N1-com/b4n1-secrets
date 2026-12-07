@@ -15,9 +15,17 @@ namespace B4N1.Secrets
         {
             var env = Environment.GetEnvironmentVariable("B4N1SECRETS_BIN_PATH");
             if (env != null) return env;
-            var dir = Path.Combine(AppContext.BaseDirectory, "bin");
-            var name = "b4n1secrets-linux-amd64";
-            if (File.Exists(Path.Combine(dir, name))) return Path.Combine(dir, name);
+            var dir = Path.Combine(AppContext.BaseDirectory, "native");
+            var arch = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString();
+            string name;
+            if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
+                name = "b4n1secrets-windows-amd64.exe";
+            else if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.OSX))
+                name = arch == "Arm64" ? "b4n1secrets-macos-arm64" : "b4n1secrets-macos-x64";
+            else
+                name = arch == "Arm64" ? "b4n1secrets-linux-arm64" : "b4n1secrets-linux-amd64";
+            var bundled = Path.Combine(dir, name);
+            if (File.Exists(bundled)) return bundled;
             return "b4n1secrets";
         }
         private string Run(params string[] args)
