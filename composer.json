@@ -26,9 +26,6 @@
       "B4N1\\Secrets\\": "sdks/php/src/"
     }
   },
-  "bin": [
-    "sdks/php/bin/b4n1secrets"
-  ],
   "require": {
     "php": ">=7.4"
   }
