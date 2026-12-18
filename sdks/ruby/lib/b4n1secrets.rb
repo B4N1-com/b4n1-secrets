@@ -1,27 +1,17 @@
 require "open3"
+require_relative "resolver"
 
 module B4n1Secrets
-  SDK_VERSION = "0.1.5"
+  SDK_VERSION = "0.1.6"
 
   # RUBY_PLATFORM carries a version suffix on some hosts (`x86_64-linux-gnu`),
   # so it is matched as a prefix: an exact key missed every Linux gem and the
   # SDK fell back to a binary that is not on PATH.
-  PLATFORM_BINARIES = [
-    [/x86_64-linux/, "b4n1secrets-linux-amd64"],
-    [/aarch64-linux|arm64-linux/, "b4n1secrets-linux-arm64"],
-    [/x86_64-darwin/, "b4n1secrets-macos-x64"],
-    [/arm64-darwin/, "b4n1secrets-macos-arm64"],
-    [/mingw32|mswin/, "b4n1secrets-windows-amd64.exe"],
-  ].freeze
 
+  # Ruta del motor: B4N1_SECRETS_BIN (o el alias B4N1SECRETS_BIN_PATH) o el
+  # asset del release, verificado y cacheado. Sin bin/ empotrado ni PATH.
   def self.binary_path
-    override = ENV["B4N1SECRETS_BIN_PATH"]
-    return override if override && !override.empty?
-    return "b4n1secrets" unless defined?(RUBY_PLATFORM)
-
-    match = PLATFORM_BINARIES.find { |pattern, _name| RUBY_PLATFORM.match?(pattern) }
-    name = match && match[1]
-    return name ? File.join(__dir__, "..", "bin", name) : "b4n1secrets"
+    B4n1SecretsResolver.binary_path
   end
 
   def self.run(*args)

@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace B4N1\Secrets;
 
+require_once __DIR__ . '/Resolver.php';
+
 /**
  * b4n1-secrets SDK — sovereign offline vault, PHP wrapper.
  *
@@ -19,15 +21,7 @@ namespace B4N1\Secrets;
  */
 class SecretsClient
 {
-    public const SDK_VERSION = '0.1.5';
-
-    private const BINARIES = [
-        'Linux-x86_64' => 'b4n1secrets-linux-amd64',
-        'Linux-aarch64' => 'b4n1secrets-linux-arm64',
-        'Darwin-x86_64' => 'b4n1secrets-macos-x64',
-        'Darwin-arm64' => 'b4n1secrets-macos-arm64',
-        'Windows-AMD64' => 'b4n1secrets-windows-amd64.exe',
-    ];
+    public const SDK_VERSION = '0.1.6';
 
     private string $binary;
 
@@ -36,22 +30,14 @@ class SecretsClient
         $this->binary = $binaryPath ?? self::getBinaryPath();
     }
 
+    /**
+     * Ruta del motor: getBinaryPath sale de B4N1_<CRATE>_BIN (o su alias de
+     * ruta) o del asset del release, verificado y cacheado. Sin bin/ empotrado
+     * ni adivinar por PATH: un motor que nadie verifico no se usa.
+     */
     public static function getBinaryPath(): string
     {
-        $override = getenv('B4N1SECRETS_BIN_PATH');
-        if ($override !== false && $override !== '') {
-            return $override;
-        }
-
-        $name = self::BINARIES[PHP_OS_FAMILY . '-' . php_uname('m')] ?? null;
-        if ($name !== null) {
-            $bundled = __DIR__ . '/../bin/' . $name;
-            if (is_file($bundled) && is_executable($bundled)) {
-                return $bundled;
-            }
-        }
-
-        return 'b4n1secrets';
+        return Resolver::binaryPath();
     }
 
     /**

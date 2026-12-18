@@ -7,7 +7,14 @@
   "bin": {
     "b4n1-secrets": "bin/b4n1secrets.js"
   },
-  "files": ["index.js", "index.d.ts", "bin/", "README.md", "LICENSE", "EULA.txt"],
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "lib/",
+    "README.md",
+    "LICENSE",
+    "EULA.txt"
+  ],
   "license": "BUSL-1.1",
   "author": "Bani Montoya",
   "repository": {

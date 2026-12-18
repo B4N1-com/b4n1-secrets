@@ -11,22 +11,13 @@ namespace B4N1.Secrets
         {
             _binary = binaryPath ?? GetBinaryPath();
         }
+        /// <summary>
+        /// Ruta del motor: sale de B4N1_&lt;CRATE&gt;_BIN (o su alias de ruta) o del
+        /// asset del release, verificado y cacheado. Sin bin/ empotrado ni PATH.
+        /// </summary>
         public static string GetBinaryPath()
         {
-            var env = Environment.GetEnvironmentVariable("B4N1SECRETS_BIN_PATH");
-            if (env != null) return env;
-            var dir = Path.Combine(AppContext.BaseDirectory, "native");
-            var arch = System.Runtime.InteropServices.RuntimeInformation.ProcessArchitecture.ToString();
-            string name;
-            if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.Windows))
-                name = "b4n1secrets-windows-amd64.exe";
-            else if (System.Runtime.InteropServices.RuntimeInformation.IsOSPlatform(System.Runtime.InteropServices.OSPlatform.OSX))
-                name = arch == "Arm64" ? "b4n1secrets-macos-arm64" : "b4n1secrets-macos-x64";
-            else
-                name = arch == "Arm64" ? "b4n1secrets-linux-arm64" : "b4n1secrets-linux-amd64";
-            var bundled = Path.Combine(dir, name);
-            if (File.Exists(bundled)) return bundled;
-            return "b4n1secrets";
+            return Resolver.Resolve();
         }
         private string Run(params string[] args)
         {

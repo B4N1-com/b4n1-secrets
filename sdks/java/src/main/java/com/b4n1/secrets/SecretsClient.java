@@ -17,58 +17,23 @@ import java.nio.file.StandardCopyOption;
  */
 public class SecretsClient {
 
-    public static final String SDK_VERSION = "0.1.5";
+    public static final String SDK_VERSION = "0.1.6";
 
     private final String binary;
 
     public SecretsClient() { this.binary = getBinaryPath(); }
     public SecretsClient(String binaryPath) { this.binary = binaryPath; }
 
-    public static String getBinaryPath() {
-        String env = System.getenv("B4N1SECRETS_BIN_PATH");
-        if (env != null && !env.isEmpty()) return env;
-
-        String os = System.getProperty("os.name", "").toLowerCase();
-        boolean arm = System.getProperty("os.arch", "").contains("aarch64");
-        String name;
-        if (os.contains("win")) {
-            name = "b4n1secrets-windows-amd64.exe";
-        } else if (os.contains("mac")) {
-            name = arm ? "b4n1secrets-macos-arm64" : "b4n1secrets-macos-x64";
-        } else {
-            name = arm ? "b4n1secrets-linux-arm64" : "b4n1secrets-linux-amd64";
-        }
-
-        File bundled = extractBundled(name);
-        if (bundled != null) return bundled.getAbsolutePath();
-        return "b4n1secrets";
-    }
-
     /**
-     * Materialise the engine that travels inside the jar.
-     *
-     * <p>Resolving {@code bin/} against {@code user.dir} executed whatever
-     * {@code b4n1secrets} happened to be in the caller's directory, and for a
-     * consumer started anywhere else the engine simply was not there (measured
-     * by the install smoke: <em>Cannot run program ... No such file</em>).
+     * Ruta del motor: getBinaryPath sale de B4N1_&lt;CRATE&gt;_BIN (o su alias de
+     * ruta) o del asset del release, verificado y cacheado. Sin bin/
+     * empotrado ni adivinar por PATH.
      */
-    private static File extractBundled(String name) {
-        try (InputStream in = SecretsClient.class.getResourceAsStream("/bin/" + name)) {
-            if (in == null) return null;
-            Path dir = Files.createTempDirectory("b4n1-secrets-");
-            Path out = dir.resolve(name);
-            Files.copy(in, out, StandardCopyOption.REPLACE_EXISTING);
-            File file = out.toFile();
-            file.setExecutable(true, true);
-            file.deleteOnExit();
-            dir.toFile().deleteOnExit();
-            return file;
-        } catch (IOException | RuntimeException e) {
-            return null;
-        }
+    public static String getBinaryPath() {
+        return Resolver.resolve();
     }
 
-    /** Outcome of one command: exit code, both streams. */
+        /** Outcome of one command: exit code, both streams. */
     public static final class Result {
         public final int exitCode;
         public final String stdout;

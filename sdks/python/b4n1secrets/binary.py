@@ -21,6 +21,16 @@ def _get_platform_binary_name() -> Optional[str]:
     return _PLATFORM_BINARIES.get(key)
 
 
+def _from_release():
+    """Descarga/cachea el motor desde el release (entrega sin binario, §10m)."""
+    try:
+        from . import __version__ as _v
+        from ._resolve import resolve
+        return resolve(_v)
+    except Exception:
+        return None
+
+
 def get_b4n1secrets_binary() -> Optional[str]:
     """Resolve the b4n1-secrets binary path.
 
@@ -34,6 +44,10 @@ def get_b4n1secrets_binary() -> Optional[str]:
         env_path = os.environ["B4N1SECRETS_BIN_PATH"]
         if os.path.exists(env_path) and os.access(env_path, os.X_OK):
             return env_path
+
+    resolved = _from_release()
+    if resolved and os.path.isfile(resolved) and os.access(resolved, os.X_OK):
+        return resolved
 
     bin_name = _get_platform_binary_name()
     if bin_name:

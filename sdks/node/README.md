@@ -42,7 +42,7 @@ vault.close(".secrets");               // drop the key from memory
 | `close(dir)` | close the vault |
 | `help()` | the engine's own usage text |
 
-Every call shells out to the bundled engine, so a fix in the engine reaches this
+Every call shells out to one engine binary, so a fix in the engine reaches this
 wrapper without a new release.
 
 ## License

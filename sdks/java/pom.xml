@@ -51,7 +51,6 @@
       <resource>
         <directory>${project.basedir}</directory>
         <includes>
-          <include>bin/**</include>
           <include>EULA.txt</include>
           <include>LICENSE</include>
         </includes>

@@ -3,47 +3,23 @@ package b4n1secrets
 import (
 	"bytes"
 	"fmt"
-	"os"
 	"os/exec"
-	"path/filepath"
-	"runtime"
 	"strings"
 )
 
-func binaryPath() string {
-	if p := os.Getenv("B4N1SECRETS_BIN_PATH"); p != "" {
-		return p
-	}
-	name := "b4n1secrets-linux-amd64"
-	switch runtime.GOOS {
-	case "darwin":
-		if runtime.GOARCH == "arm64" {
-			name = "b4n1secrets-macos-arm64"
-		} else {
-			name = "b4n1secrets-macos-x64"
-		}
-	case "windows":
-		name = "b4n1secrets-windows-amd64.exe"
-	case "linux":
-		if runtime.GOARCH == "arm64" {
-			name = "b4n1secrets-linux-arm64"
-		}
-	}
-	// Next to THIS PACKAGE, not next to the caller's working directory: a
-	// relative "bin/..." was only found by the SDK's own tests (which cd into
-	// sdks/go) and fell through to PATH for every real consumer (same bug the
-	// install smoke found in b4n1-notary, 2026-12-05).
-	if _, file, _, ok := runtime.Caller(0); ok {
-		bundled := filepath.Join(filepath.Dir(file), "bin", name)
-		if _, err := os.Stat(bundled); err == nil {
-			return bundled
-		}
-	}
-	return "b4n1secrets"
+// binaryPath resolves the engine: B4N1_SECRETS_BIN (or B4N1SECRETS_BIN_PATH)
+// wins, then the release asset verified by SHA-256. No bundled bin/ and no PATH
+// guessing: an engine nobody verified is not used.
+func binaryPath() (string, error) {
+	return resolveEngine()
 }
 
 func Run(args ...string) (string, error) {
-	cmd := exec.Command(binaryPath(), args...)
+	bin, err := binaryPath()
+	if err != nil {
+		return "", err
+	}
+	cmd := exec.Command(bin, args...)
 	out, err := cmd.Output()
 	return string(out), err
 }
@@ -51,7 +27,11 @@ func Run(args ...string) (string, error) {
 // RunWithInput runs one verb with stdin: the passphrase never travels in argv,
 // which is world-readable through /proc/<pid>/cmdline.
 func RunWithInput(stdin string, args ...string) (string, error) {
-	cmd := exec.Command(binaryPath(), args...)
+	bin, err := binaryPath()
+	if err != nil {
+		return "", err
+	}
+	cmd := exec.Command(bin, args...)
 	cmd.Stdin = strings.NewReader(stdin)
 	var stdout, stderr bytes.Buffer
 	cmd.Stdout = &stdout
@@ -68,7 +48,10 @@ func RunWithInput(stdin string, args ...string) (string, error) {
 
 type Client struct{ Binary string }
 
-func NewClient() *Client { return &Client{Binary: binaryPath()} }
+func NewClient() *Client {
+	bin, _ := binaryPath() // best effort: cada llamada resuelve con su error
+	return &Client{Binary: bin}
+}
 func (c *Client) Version() (string, error) { return Run("--version") }
 func (c *Client) List(dir string, meta bool) (string, error) {
 	args := []string{"list", dir}
@@ -78,7 +61,7 @@ func (c *Client) List(dir string, meta bool) (string, error) {
 	return Run(args...)
 }
 func (c *Client) Get(dir, key string) (string, error) { return Run("get", dir, key) }
-func (c *Client) Close(dir string) (string, error) { return Run("close", dir) }
+func (c *Client) Close(dir string) (string, error)    { return Run("close", dir) }
 
 func (c *Client) Init(dir, passphrase string) (string, error) {
 	return RunWithInput(passphrase+"\n", "init", dir)
