@@ -14,8 +14,8 @@ Deposito offline sovrano: segreti crittografati confermabili.
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
 [![npm](https://img.shields.io/npm/v/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
 [![npm downloads](https://img.shields.io/npm/dm/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
-[![NuGet](https://img.shields.io/nuget/v/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
-[![NuGet downloads](https://img.shields.io/nuget/dt/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
+[![NuGet](https://img.shields.io/nuget/v/b4n1.secrets.svg)](https://www.nuget.org/packages/b4n1.secrets)
+[![NuGet downloads](https://img.shields.io/nuget/dt/b4n1.secrets.svg)](https://www.nuget.org/packages/b4n1.secrets)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-secrets.svg)](https://rubygems.org/gems/b4n1-secrets)
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-secrets.svg)](https://packagist.org/packages/b4n1/b4n1-secrets)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-secrets/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-secrets/sdks/go)
@@ -31,7 +31,7 @@ Niente SaaS. Nessuna nuvola. Nessuna telemetria. Un binario nativo, sette wrappe
 |----------|----------|---------|---------|
 | PyPI | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
 | npm | Node.js | @b4n1/segreti | `npm install b4n1-secrets` |
-| NuGet | .NET/C# | b4n1-secrets | `dotnet add package b4n1-secrets` |
+| NuGet | .NET/C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
 | RubyGems | Rubino | b4n1-secrets | `gem install b4n1-secrets` |
 | Packagista | PHP7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
 | Andare | Vai 1.21+ | b4n1-secrets/sdks/vai | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |

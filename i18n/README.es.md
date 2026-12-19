@@ -14,8 +14,8 @@ Bóveda soberana fuera de línea: secretos cifrados comprometibles.
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
 [![npm](https://img.shields.io/npm/v/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
 [![npm downloads](https://img.shields.io/npm/dm/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
-[![NuGet](https://img.shields.io/nuget/v/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
-[![NuGet downloads](https://img.shields.io/nuget/dt/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
+[![NuGet](https://img.shields.io/nuget/v/b4n1.secrets.svg)](https://www.nuget.org/packages/b4n1.secrets)
+[![NuGet downloads](https://img.shields.io/nuget/dt/b4n1.secrets.svg)](https://www.nuget.org/packages/b4n1.secrets)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-secrets.svg)](https://rubygems.org/gems/b4n1-secrets)
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-secrets.svg)](https://packagist.org/packages/b4n1/b4n1-secrets)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-secrets/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-secrets/sdks/go)
@@ -31,7 +31,7 @@ Sin SaaS. Ninguna nube. Sin telemetría. Un binario nativo, siete contenedores S
 |----------|----------|---------|---------|
 | PyPI | Pitón 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
 | npm | Nodo.js | @b4n1/misterios | `npm install b4n1-secrets` |
-| NuGet | .NET/C# | b4n1-secrets | `dotnet add package b4n1-secrets` |
+| NuGet | .NET/C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
 | rubígemas | Rubí | b4n1-secrets | `gem install b4n1-secrets` |
 | empaquetador | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
 | Ir | Ir 1.21+ | b4n1-secrets/sdks/ir | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |

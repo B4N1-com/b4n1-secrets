@@ -14,8 +14,8 @@
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
 [![npm](https://img.shields.io/npm/v/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
 [![npm downloads](https://img.shields.io/npm/dm/b4n1-secrets.svg)](https://www.npmjs.com/package/b4n1-secrets)
-[![NuGet](https://img.shields.io/nuget/v/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
-[![NuGet downloads](https://img.shields.io/nuget/dt/b4n1-secrets.svg)](https://www.nuget.org/packages/b4n1-secrets)
+[![NuGet](https://img.shields.io/nuget/v/b4n1.secrets.svg)](https://www.nuget.org/packages/b4n1.secrets)
+[![NuGet downloads](https://img.shields.io/nuget/dt/b4n1.secrets.svg)](https://www.nuget.org/packages/b4n1.secrets)
 [![RubyGems](https://img.shields.io/gem/v/b4n1-secrets.svg)](https://rubygems.org/gems/b4n1-secrets)
 [![Packagist](https://img.shields.io/packagist/v/b4n1/b4n1-secrets.svg)](https://packagist.org/packages/b4n1/b4n1-secrets)
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-secrets/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-secrets/sdks/go)
@@ -31,7 +31,7 @@
 |----------|----------|---------|---------|
 | 皮伊 | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
 | 新项目管理 | Node.js | @b4n1/秘密 | `npm install b4n1-secrets` |
-| 努格特 | .NET / C# | b4n1-secrets | `dotnet add package b4n1-secrets` |
+| 努格特 | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
 | 红宝石 | 红宝石 | b4n1-secrets | `gem install b4n1-secrets` |
 | 包装学家 | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
 | 去 | 去1.21+ | b4n1-secrets/sdks/去 | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
