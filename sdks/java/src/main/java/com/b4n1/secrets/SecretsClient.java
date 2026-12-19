@@ -17,7 +17,7 @@ import java.nio.file.StandardCopyOption;
  */
 public class SecretsClient {
 
-    public static final String SDK_VERSION = "0.1.6";
+    public static final String SDK_VERSION = "0.1.7";
 
     private final String binary;
 

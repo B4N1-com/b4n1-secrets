@@ -18,7 +18,7 @@ namespace B4N1.Secrets
     public static class Resolver
     {
         public const string Crate = "b4n1-secrets";
-        public const string Version = "0.1.6";
+        public const string Version = "0.1.7";
         public const string BinEnv = "B4N1_SECRETS_BIN";
         public const string LegacyEnv = "B4N1SECRETS_BIN_PATH";
         public const string CacheEnv = "B4N1_SECRETS_CACHE_DIR";

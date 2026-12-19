@@ -11,7 +11,6 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.security.MessageDigest;
 import java.time.Duration;
-import java.util.HexFormat;
 import java.util.Locale;
 
 /**
@@ -25,7 +24,7 @@ import java.util.Locale;
 public final class Resolver {
 
     public static final String CRATE = "b4n1-net";
-    public static final String VERSION = "0.1.6";
+    public static final String VERSION = "0.1.7";
     public static final String BIN_ENV = "B4N1_SECRETS_BIN";
     public static final String LEGACY_ENV = "B4N1SECRETS_BIN_PATH";
     public static final String CACHE_ENV = "B4N1_SECRETS_CACHE_DIR";
@@ -107,7 +106,7 @@ public final class Resolver {
 
     private static String sha256(Path file) throws Exception {
         MessageDigest md = MessageDigest.getInstance("SHA-256");
-        return HexFormat.of().formatHex(md.digest(Files.readAllBytes(file)));
+        return sha256Hex(md.digest(Files.readAllBytes(file)));
     }
 
     private static String readSums(String text, String asset) {
@@ -208,5 +207,24 @@ public final class Resolver {
     /** Contrato publico: ruta del motor como texto. */
     public static String resolve() {
         return binaryPath().toString();
+    }
+
+    /** Lowercase hex of a SHA-256 digest of the given bytes.
+     *
+     * `HexFormat.of().formatHex(...)` is Java 17+ and these SDKs target 11 (pom),
+     * so the JDK 11 build refused the whole wrapper with `cannot find symbol
+     * HexFormat` and the example never ran. The loop is the same bytes without
+     * the newer API.
+     */
+    private static String sha256Hex(byte[] bytes) throws Exception {
+        java.security.MessageDigest md =
+                java.security.MessageDigest.getInstance("SHA-256");
+        byte[] digest = md.digest(bytes);
+        StringBuilder hex = new StringBuilder(digest.length * 2);
+        for (byte b : digest) {
+            hex.append(Character.forDigit((b >> 4) & 0xF, 16));
+            hex.append(Character.forDigit(b & 0xF, 16));
+        }
+        return hex.toString();
     }
 }
