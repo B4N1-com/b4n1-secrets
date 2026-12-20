@@ -10,8 +10,6 @@
 
 Sovereign offline vault — committable encrypted secrets.
 
-![b4n1-secrets](b4n1secrets_presentation.png)
-
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
