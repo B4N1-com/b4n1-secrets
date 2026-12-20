@@ -24,7 +24,7 @@ import java.util.Locale;
 public final class Resolver {
 
     public static final String CRATE = "b4n1-net";
-    public static final String VERSION = "0.1.7";
+    public static final String VERSION = "0.1.8";
     public static final String BIN_ENV = "B4N1_SECRETS_BIN";
     public static final String LEGACY_ENV = "B4N1SECRETS_BIN_PATH";
     public static final String CACHE_ENV = "B4N1_SECRETS_CACHE_DIR";
@@ -105,8 +105,7 @@ public final class Resolver {
     }
 
     private static String sha256(Path file) throws Exception {
-        MessageDigest md = MessageDigest.getInstance("SHA-256");
-        return sha256Hex(md.digest(Files.readAllBytes(file)));
+        return sha256Hex(Files.readAllBytes(file));
     }
 
     private static String readSums(String text, String asset) {

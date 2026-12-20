@@ -1,7 +1,7 @@
 // resolver.go — de donde sale el motor cuando el paquete no lo lleva dentro.
 //
 // El paquete publicado es el SDK: el motor viaja como asset del release
-// v0.1.7 del crate, se verifica por SHA-256 contra el SHA256SUMS del MISMO tag
+// v0.1.8 del crate, se verifica por SHA-256 contra el SHA256SUMS del MISMO tag
 // y se cachea. B4N1_SECRETS_BIN gana siempre (puerta offline): no hay bin/
 // empotrado ni adivinar por PATH.
 package b4n1secrets
@@ -22,7 +22,7 @@ import (
 
 const (
 	engineCrate       = "b4n1-secrets"
-	engineVersion     = "0.1.7"
+	engineVersion     = "0.1.8"
 	engineAsset       = "b4n1secrets"
 	engineBinEnv      = "B4N1_SECRETS_BIN"
 	engineLegacyEnv   = "B4N1SECRETS_BIN_PATH"
