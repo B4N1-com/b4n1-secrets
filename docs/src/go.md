@@ -33,7 +33,7 @@ err := client.Run(".secrets",
 
 ## Notes
 
-- Pure Go, no cgo: the SDK spawns the bundled binary.
-- The binary is resolved relative to the module cache, so no `go:embed` of a
+- Pure Go, no cgo: the SDK spawns the binary from the GitHub release.
+- The binary is resolved at run time and cached, so no `go:embed` of a
   2 MB blob per platform is needed at build time.
 - Module path is versioned with tags of the form `sdks/go/vX.Y.Z`.

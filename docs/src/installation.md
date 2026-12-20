@@ -14,9 +14,9 @@ no compiler, no Rust toolchain, and no Python build step.
 | Packagist | PHP 7.4+ | `b4n1/b4n1-secrets` | `composer require b4n1/b4n1-secrets` |
 | Go modules | Go 1.21+ | `.../sdks/go` | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
 
-## Platforms in every package
+## Platforms resolved at run time
 
-| Platform | Architecture | Bundled binary |
+| Platform | Architecture | Binary asset in the GitHub release |
 |---|---|---|
 | Linux | x86_64 | `b4n1secrets-linux-amd64` |
 | Linux | aarch64 | `b4n1secrets-linux-arm64` |
@@ -24,13 +24,13 @@ no compiler, no Rust toolchain, and no Python build step.
 | macOS | Apple Silicon | `b4n1secrets-macos-arm64` |
 | Windows | x86_64 | `b4n1secrets-windows-amd64.exe` |
 
-The package selects the right one at runtime from `process.platform` /
-`sys.platform` / `RuntimeInformation` and so on. Nothing is downloaded after
-install.
+On first use the SDK downloads the matching asset from the GitHub release
+for its version and verifies it against `SHA256SUMS`. The download is cached;
+no compiler is needed and nothing else is installed.
 
 ## Resolving the binary
 
-The SDK looks for the bundled binary first. To pin a different one — a
+The SDK looks for the cached binary first. To pin a different one — a
 statically linked build, a build from your own pipeline, or a binary on a shared
 volume — set:
 
@@ -38,7 +38,7 @@ volume — set:
 export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 ```
 
-If neither the bundled binary nor that variable resolves to an executable file,
+If neither the cached/downloaded binary nor that variable resolves to an executable file,
 the client raises an error naming the paths it tried. It never silently falls
 back to a system-wide `b4n1secrets` that might be an older version.
 

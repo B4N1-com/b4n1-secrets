@@ -36,7 +36,7 @@ SaaS가 없습니다. 클라우드가 없습니다. 원격 측정이 없습니�
 | 포장 전문가 | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
 | 가다 | 1.21+로 이동 | b4n1-secrets/sdks/이동 | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
 
-모든 패키지는 동일한 기본 코어를 제공합니다(사전 컴파일되어 컴파일러가 필요하지 않음). SDK는 번들 바이너리를 생성하는 씬 래퍼입니다.
+모든 패키지는 동일한 네이티브 코어를 사용합니다(사전 컴파일되어 컴파일러가 필요하지 않음). SDK는 GitHub 릴리스에서 내려받은 바이너리를 실행하는 얇은 래퍼입니다.
 
 ## 빠른 시작
 

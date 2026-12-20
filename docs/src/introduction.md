@@ -25,7 +25,8 @@ the binary.
 | **Library binary** | A CI job or container needs the binary with no runtime installed |
 
 All three spawn the same native core. The SDKs are thin wrappers: they resolve
-the bundled binary for the current platform, pass arguments, and return the
+the binary for the current platform (download from the GitHub release on first
+use, verified with `SHA256SUMS`), pass arguments, and return the
 result. No FFI, no reimplementation, no per-language crypto.
 
 ## Why committable ciphertext matters

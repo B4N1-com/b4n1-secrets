@@ -7,7 +7,7 @@ pip install b4n1-secrets
 ```python
 from b4n1secrets import SecretsClient
 
-client = SecretsClient()           # resolves the bundled binary
+client = SecretsClient()           # resolves the binary (GitHub release / env / system / PATH)
 print(client.version())
 
 # Vault operations

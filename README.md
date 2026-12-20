@@ -40,7 +40,7 @@ No SaaS. No cloud. No telemetry. One native binary, seven SDK wrappers.
 | Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
 | Go | Go 1.21+ | b4n1-secrets/sdks/go | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
 
-All packages ship the same native core (pre-compiled, no compiler needed). The SDKs are thin wrappers that spawn the bundled binary.
+All packages use the same native core (pre-compiled, no compiler needed). The SDKs are thin wrappers that spawn the binary downloaded from the GitHub release on first use and verified against its `SHA256SUMS`.
 
 ## Quick Start
 

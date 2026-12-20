@@ -18,7 +18,7 @@ The binary owns all crypto, all file format logic and all error semantics. An SD
 that reimplemented any of it would be a second, drifting definition of the
 format — so the SDKs do not. They:
 
-1. locate the bundled binary for the current platform,
+1. locate the binary for the current platform (cache, or download from the GitHub release),
 2. spawn it with the arguments the caller supplied,
 3. return stdout, or raise with the exit code and stderr.
 

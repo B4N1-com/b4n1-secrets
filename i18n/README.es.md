@@ -36,7 +36,7 @@ Sin SaaS. Ninguna nube. Sin telemetría. Un binario nativo, siete contenedores S
 | empaquetador | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
 | Ir | Ir 1.21+ | b4n1-secrets/sdks/ir | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
 
-Todos los paquetes incluyen el mismo núcleo nativo (precompilado, no se necesita compilador). Los SDK son envoltorios finos que generan el binario incluido.
+Todos los paquetes usan el mismo núcleo nativo (precompilado, no se necesita compilador). Los SDK son envoltorios finos que ejecutan el binario descargado del release de GitHub.
 
 ## Inicio rápido
 

@@ -36,7 +36,7 @@ Kein SaaS. Keine Wolke. Keine Telemetrie. Eine native Binärdatei, sieben SDK-Wr
 | Paketist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
 | Gehen | Gehen Sie 1.21+ | b4n1-secrets/sdks/go | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
 
-Alle Pakete enthalten den gleichen nativen Kern (vorkompiliert, kein Compiler erforderlich). Die SDKs sind Thin Wrapper, die die gebündelte Binärdatei erzeugen.
+Alle Pakete nutzen den gleichen nativen Kern (vorkompiliert, kein Compiler erforderlich). Die SDKs sind dünne Wrapper, die die aus dem GitHub-Release heruntergeladene Binärdatei starten.
 
 ## Schnellstart
 

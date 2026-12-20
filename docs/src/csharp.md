@@ -28,4 +28,4 @@ client.Run(".secrets",
 
 - Targets `netstandard2.0`, so it works from .NET Framework 4.6.2 upward.
 - Failures throw `SecretsException` with `ExitCode` and `StandardError`.
-- The bundled binary is extracted next to the assembly on first use.
+- The binary is downloaded from the GitHub release on first use and cached.
