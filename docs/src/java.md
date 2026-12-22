@@ -6,7 +6,7 @@ Add the dependency to your `pom.xml`:
 <dependency>
   <groupId>com.b4n1</groupId>
   <artifactId>b4n1-secrets</artifactId>
-  <version>0.1.4</version>
+  <version>0.1.9</version>
 </dependency>
 ```
 

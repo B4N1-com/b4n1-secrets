@@ -21,7 +21,7 @@ require_once __DIR__ . '/Resolver.php';
  */
 class SecretsClient
 {
-    public const SDK_VERSION = '0.1.8';
+    public const SDK_VERSION = '0.1.9';
 
     private string $binary;
 

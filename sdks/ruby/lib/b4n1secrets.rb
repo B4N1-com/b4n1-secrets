@@ -2,7 +2,7 @@ require "open3"
 require_relative "resolver"
 
 module B4n1Secrets
-  SDK_VERSION = "0.1.8"
+  SDK_VERSION = "0.1.9"
 
   # RUBY_PLATFORM carries a version suffix on some hosts (`x86_64-linux-gnu`),
   # so it is matched as a prefix: an exact key missed every Linux gem and the

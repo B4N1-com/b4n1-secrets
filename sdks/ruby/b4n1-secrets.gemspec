@@ -1,6 +1,6 @@
 Gem::Specification.new do |s|
   s.name = "b4n1-secrets"
-  s.version = "0.1.8"
+  s.version = "0.1.9"
   s.summary = "Sovereign offline vault — committable encrypted secrets"
   s.description = "Thin Ruby wrapper around the b4n1-secrets engine, fetched and verified on first use."
   s.authors = ["Bani Montoya"]
