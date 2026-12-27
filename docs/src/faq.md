@@ -41,9 +41,11 @@ reachable — as it is with any local tool.
 
 ## How does the SDK find the binary?
 
-The package ships one per platform and selects it at runtime. `B4N1SECRETS_BIN_PATH`
-overrides that. The resolution never falls back to a `b4n1secrets` found on
-`PATH`, so a stale global install cannot shadow the bundled version.
+The package ships no binary: on first use it downloads the engine for your
+platform from the GitHub release and verifies it against `SHA256SUMS`.
+`B4N1SECRETS_BIN_PATH` overrides that. The resolution never falls back to a
+`b4n1secrets` found on `PATH`, so a stale global install cannot shadow the
+cached version.
 
 ## Why do the SDKs spawn a process instead of using FFI?
 

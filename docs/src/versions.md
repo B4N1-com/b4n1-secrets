@@ -1,7 +1,31 @@
 # Release history
 
 Every entry says what changed for you, and a version you install is the same
-version on every channel. The current release is **0.1.4**.
+version on every channel. The current release is **0.1.10**.
+
+## 0.1.10
+
+Version alignment across the seven packages.
+
+## 0.1.9
+
+README cleanup: duplicate presentation image removed.
+
+## 0.1.8
+
+NuGet package id is `b4n1.secrets` (with a dot), matching the registry; SDK sync.
+
+## 0.1.7
+
+Maintenance release.
+
+## 0.1.6
+
+Maintenance release.
+
+## 0.1.5
+
+Maintenance release.
 
 ## 0.1.4
 

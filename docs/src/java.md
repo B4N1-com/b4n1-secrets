@@ -6,9 +6,12 @@ Add the dependency to your `pom.xml`:
 <dependency>
   <groupId>com.b4n1</groupId>
   <artifactId>b4n1-secrets</artifactId>
-  <version>0.1.9</version>
+  <version>0.1.5</version>
 </dependency>
 ```
+
+Maven Central currently serves 0.1.5; the current release 0.1.10 is pending
+publication there.
 
 ```java
 import com.b4n1.secrets.SecretsClient;

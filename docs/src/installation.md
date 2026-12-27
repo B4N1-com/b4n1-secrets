@@ -1,7 +1,8 @@
 # Installation
 
-Every package ships the same precompiled native core for five platforms. You need
-no compiler, no Rust toolchain, and no Python build step.
+Every package is a thin wrapper: on first use it downloads the same precompiled
+engine for your platform (seven platforms) from the GitHub release and verifies
+it against `SHA256SUMS`. You need no compiler and no build step.
 
 ## Registries
 
@@ -20,9 +21,11 @@ no compiler, no Rust toolchain, and no Python build step.
 |---|---|---|
 | Linux | x86_64 | `b4n1secrets-linux-amd64` |
 | Linux | aarch64 | `b4n1secrets-linux-arm64` |
+| Linux | x86 | `b4n1secrets-linux-ia32` |
 | macOS | Intel | `b4n1secrets-macos-x64` |
 | macOS | Apple Silicon | `b4n1secrets-macos-arm64` |
 | Windows | x86_64 | `b4n1secrets-windows-amd64.exe` |
+| Windows | x86 | `b4n1secrets-windows-ia32.exe` |
 
 On first use the SDK downloads the matching asset from the GitHub release
 for its version and verifies it against `SHA256SUMS`. The download is cached;
