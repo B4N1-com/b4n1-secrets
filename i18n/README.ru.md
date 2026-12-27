@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../b4n1secrets_presentation.png" alt="B4N1 Secrets — Sovereign offline vault" width="100%">
+</p>
+
 # b4n1-secrets
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
@@ -6,9 +10,7 @@
 
 Суверенное автономное хранилище — зашифрованные секреты, подлежащие передаче.
 
-![b4n1-secrets](b4n1secrets_presentation.png)
-
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
@@ -23,24 +25,25 @@
 
 **b4n1-secrets** — это автономное секретное хранилище, работающее в автономном режиме. Каждое значение шифруется индивидуально (XChaCha20-Poly1305 + Argon2id) и сохраняется в одном файле YAML (`secrets.enc.yaml`), который вы передаете в git. Парольная фраза никогда не затрагивает диск — она хранится только в оперативной памяти через демон, и `close` вытирает его.
 
-Никакого SaaS. Никакого облака. Никакой телеметрии. Один собственный двоичный файл, семь оболочек SDK.
+Никакого SaaS. Никакого облака. Никакой телеметрии. Один собственный двоичный файл, семь SDK обертки.
 
 ## Установка — 7 реестров, 1 ядро
 
 | Реестр | Язык | Упаковка | Команда |
 |----------|----------|---------|---------|
-| ПиПИ | Питон 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
-| НПМ | Node.js | @b4n1/секреты | `npm install b4n1-secrets` |
-| NuGet | .NET/С# | b4n1.secrets | `dotnet add package b4n1.secrets` |
-| RubyGems | Руби | b4n1-secrets | `gem install b4n1-secrets` |
-| Упаковщик | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
-| Идти | Перейти 1.21+ | b4n1-secrets/sdks/иди | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| PyPI | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
+| npm | Node.js | b4n1-secrets | `npm install b4n1-secrets` |
+| NuGet | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
+| RubyGems | Ruby | b4n1-secrets | `gem install b4n1-secrets` |
+| Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
+| Go | Go 1.21+ | b4n1-secrets/СДКС/иди | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| Maven Центральный | Java 11+ | ком.b4n1:b4n1-secrets | `com.b4n1:b4n1-secrets:0.1.5` (там ожидается версия 0.1.10) |
 
-Все пакеты поставляются с одним и тем же собственным ядром (предварительно скомпилированным, компилятор не требуется). SDK представляют собой тонкие оболочки, которые порождают связанный двоичный файл.
+Все пакеты используют одно и то же собственное ядро ​​(предварительно скомпилированное, компилятор не требуется). SDK представляют собой тонкие оболочки, которые порождают двоичный файл, загруженный с  GitHub выпущен при первом использовании и проверен на соответствие `SHA256SUMS`.
 
 ## Быстрый старт
 
-### Питон
+### Python
 ```python
 from b4n1secrets import SecretsClient
 client = SecretsClient()
@@ -55,14 +58,14 @@ const client = new SecretsClient();
 console.log(client.version());
 ```
 
-### .NET/С#
+### .NET / C#
 ```csharp
 using B4N1.Secrets;
 var client = new SecretsClient();
 Console.WriteLine(client.Version());
 ```
 
-### Руби
+### Ruby
 ```ruby
 require 'b4n1secrets'
 client = B4n1Secrets::Client.new
@@ -75,7 +78,7 @@ $client = new \B4N1\Secrets\SecretsClient();
 echo $client->version();
 ```
 
-### Идти
+### Go
 ```go
 import b4n1secrets "github.com/B4N1-com/b4n1-secrets/sdks/go"
 client := b4n1secrets.NewClient()
@@ -83,7 +86,7 @@ v, _ := client.Version()
 fmt.Println(v)
 ```
 
-## Использование интерфейса командной строки
+## CLI Использование
 
 ```bash
 # Initialize a vault
@@ -110,7 +113,7 @@ b4n1-secrets close .secrets
 
 ## Конфигурация
 
-SDK автоматически разрешает собственный двоичный файл. Переопределить с помощью переменной среды:
+ SDK автоматически разрешает собственный двоичный файл. Переопределить с помощью переменной среды:
 
 ```bash
 export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
@@ -121,17 +124,17 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 - **mlock**: главный ключ заблокирован в оперативной памяти (не подлежит замене на диск).
 - **Обнуление**: клавиши стираются при закрытии.
 - **Шифрование по значению**: каждый секрет шифруется независимо.
-- **`run` глагол**: секреты внедряются как переменные окружения дочерних процессов — никогда не проходят через стандартный вывод/терминал.
+- **`run` глагол**: секреты внедряются как переменные окружения дочерних процессов — никогда не проходят через стандартный вывод/терминал
 - **Нет сети**: полностью автономный режим, без телеметрии, без облака.
 
 ## Поддержка платформы
 
 | Платформа | Архитектуры |
 |----------|---------------|
-| Линукс | x86_64, аарх64 |
-| macOS | x86_64, рука64 |
-| Окна | x86_64 |
+| Linux | x86_64, аарх64, x86 |
+| macOS | x86_64, arm64 |
+| Windows | х86_64, х86 |
 
 ## Лицензия
 
-Лицензия Business Source 1.1 — см. ЛИЦЕНЗИЮ и EULA.txt.
+Лицензия Business Source 1.1 — см. ЛИЦЕНЗИЮ и EULA.текст.

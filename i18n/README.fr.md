@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../b4n1secrets_presentation.png" alt="B4N1 Secrets — Sovereign offline vault" width="100%">
+</p>
+
 # b4n1-secrets
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
@@ -6,9 +10,7 @@
 
 Coffre-fort souverain hors ligne : secrets cryptés pouvant être validés.
 
-![b4n1-secrets](b4n1secrets_presentation.png)
-
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
@@ -23,20 +25,21 @@ Coffre-fort souverain hors ligne : secrets cryptés pouvant être validés.
 
 **b4n1-secrets** est un coffre-fort secret autonome et hors ligne. Chaque valeur est chiffrée individuellement (XChaCha20-Poly1305 + Argon2id) et stockée dans un seul fichier YAML (`secrets.enc.yaml`) que vous vous engagez à git. La phrase secrète ne touche jamais le disque : elle réside uniquement dans la RAM via un démon, et `close` l'essuie.
 
-Pas de SaaS. Pas de nuage. Pas de télémétrie. Un binaire natif, sept wrappers SDK.
+Pas de SaaS. Pas de nuage. Pas de télémétrie. Un binaire natif, sept SDK emballages.
 
 ## Installation - 7 registres, 1 noyau
 
 | Enregistrement | Langue | Emballer | Commande |
 |----------|----------|---------|---------|
-| PyPI | Python3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
-| npm | Noeud.js | b4n1-secrets | `npm install b4n1-secrets` |
-| NuGet | .NET/C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
-| RubyGemmes | Rubis | b4n1-secrets | `gem install b4n1-secrets` |
-| Packagiste | PHP7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
-| Aller | Allez 1.21+ | b4n1-secrets/sdks/aller | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| PyPI | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
+| npm | Node.js | b4n1-secrets | `npm install b4n1-secrets` |
+| NuGet | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
+| RubyGems | Ruby | b4n1-secrets | `gem install b4n1-secrets` |
+| Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
+| Go | Go 1.21+ | b4n1-secrets/sdks/aller | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| Maven Central | Java 11+ | com.b4n1:b4n1-secrets | `com.b4n1:b4n1-secrets:0.1.5` (0.1.10 en attente là-bas) |
 
-Tous les packages sont livrés avec le même noyau natif (précompilé, aucun compilateur n'est nécessaire). Les SDK sont des wrappers minces qui génèrent le binaire fourni.
+Tous les packages utilisent le même noyau natif (précompilé, aucun compilateur n'est nécessaire). Les SDK sont des wrappers minces qui génèrent le binaire téléchargé à partir du GitHub libération lors de la première utilisation et vérifié par rapport à son `SHA256SUMS`.
 
 ## Démarrage rapide
 
@@ -48,21 +51,21 @@ print(client.version())
 print(client.list(".secrets"))
 ```
 
-### Noeud.js
+### Node.js
 ```javascript
 const { SecretsClient } = require('b4n1-secrets');
 const client = new SecretsClient();
 console.log(client.version());
 ```
 
-### .NET/C#
+### .NET / C#
 ```csharp
 using B4N1.Secrets;
 var client = new SecretsClient();
 Console.WriteLine(client.Version());
 ```
 
-### Rubis
+### Ruby
 ```ruby
 require 'b4n1secrets'
 client = B4n1Secrets::Client.new
@@ -75,7 +78,7 @@ $client = new \B4N1\Secrets\SecretsClient();
 echo $client->version();
 ```
 
-### Aller
+### Go
 ```go
 import b4n1secrets "github.com/B4N1-com/b4n1-secrets/sdks/go"
 client := b4n1secrets.NewClient()
@@ -83,7 +86,7 @@ v, _ := client.Version()
 fmt.Println(v)
 ```
 
-## Utilisation de la CLI
+## CLI Usage
 
 ```bash
 # Initialize a vault
@@ -128,10 +131,10 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 
 | Plate-forme | Architectures |
 |----------|---------------|
-| Linux | x86_64, aarch64 |
+| Linux | x86_64, aarch64, x86 |
 | macOS | x86_64, bras64 |
-| Fenêtres | x86_64 |
+| Windows | x86_64, x86 |
 
 ## Licence
 
-Licence Business Source 1.1 — voir LICENCE et EULA.txt.
+Licence Business Source 1.1 — voir LICENCE et EULA.SMS.

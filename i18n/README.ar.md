@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../b4n1secrets_presentation.png" alt="B4N1 Secrets — Sovereign offline vault" width="100%">
+</p>
+
 # b4n1-secrets
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
@@ -6,9 +10,7 @@
 
 قبو سيادي غير متصل بالإنترنت — أسرار مشفرة قابلة للالتزام.
 
-![b4n1-secrets](b4n1secrets_presentation.png)
-
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
@@ -21,26 +23,27 @@
 [![Go Reference](https://pkg.go.dev/badge/github.com/B4N1-com/b4n1-secrets/sdks/go.svg)](https://pkg.go.dev/github.com/B4N1-com/b4n1-secrets/sdks/go)
 
 
-**b4n1-secrets** عبارة عن قبو سري قائم بذاته وغير متصل بالإنترنت. يتم تشفير كل قيمة بشكل فردي (XChaCha20-Poly1305 + Argon2id) وتخزينها في ملف YAML واحد (`secrets.enc.yaml`) التي تلتزم بها git. عبارة المرور لا تمس القرص أبدًا - فهي تعيش فقط في ذاكرة الوصول العشوائي (RAM) عبر برنامج خفي، و `close` يمسحه.
+**b4n1-secrets** عبارة عن قبو سري قائم بذاته وغير متصل بالإنترنت. يتم تشفير كل قيمة بشكل فردي (XChaCha20-Poly1305 + Argon2id) وتخزينها في ملف YAML واحد (`secrets.enc.yaml`) التي تلتزم بها git. عبارة المرور لا تمس القرص مطلقًا، فهي تعيش فقط في ذاكرة الوصول العشوائي (RAM) عبر برنامج خفي، و `close` يمسحه.
 
-لا ادارة العلاقات مع. لا سحابة. لا القياس عن بعد. ثنائي أصلي واحد، وسبعة أغلفة SDK.
+لا ادارة العلاقات مع. لا سحابة. لا القياس عن بعد. واحد ثنائي أصلي، سبعة SDK مغلفة.
 
 ## التثبيت - 7 سجلات، 1 الأساسية
 
 | التسجيل | لغة | طَرد | يأمر |
 |----------|----------|---------|---------|
-| بايبي | بايثون 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
-| npm | Node.js | @b4n1/أسرار | `npm install b4n1-secrets` |
-| نوجيت | صافي / سي # | b4n1.secrets | `dotnet add package b4n1.secrets` |
-| روبيجيمز | روبي | b4n1-secrets | `gem install b4n1-secrets` |
-| التعبئة والتغليف | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
-| يذهب | الذهاب 1.21+ | b4n1-secrets/sdks/go | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| PyPI | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
+| npm | Node.js | b4n1-secrets | `npm install b4n1-secrets` |
+| NuGet | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
+| RubyGems | Ruby | b4n1-secrets | `gem install b4n1-secrets` |
+| Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
+| Go | Go 1.21+ | b4n1-secrets/sdks/go | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| Maven المركزية | Java 11+ | com.b4n1:b4n1-secrets | `com.b4n1:b4n1-secrets:0.1.5` (0.1.10 معلق هناك) |
 
-جميع الحزم تشحن نفس النواة الأصلية (مترجمة مسبقًا، لا حاجة إلى مترجم). إن حزم SDK عبارة عن أغلفة رفيعة تنتج الملف الثنائي المجمع.
+تستخدم جميع الحزم نفس النواة الأصلية (مترجمة مسبقًا، لا حاجة إلى مترجم). إن حزم SDK عبارة عن أغلفة رفيعة تنتج الملف الثنائي الذي تم تنزيله من ملف GitHub الإصدار عند الاستخدام الأول والتحقق منه `SHA256SUMS`.
 
 ## بداية سريعة
 
-### بايثون
+### Python
 ```python
 from b4n1secrets import SecretsClient
 client = SecretsClient()
@@ -55,14 +58,14 @@ const client = new SecretsClient();
 console.log(client.version());
 ```
 
-### صافي / سي #
+### .NET / C#
 ```csharp
 using B4N1.Secrets;
 var client = new SecretsClient();
 Console.WriteLine(client.Version());
 ```
 
-### روبي
+### Ruby
 ```ruby
 require 'b4n1secrets'
 client = B4n1Secrets::Client.new
@@ -75,7 +78,7 @@ $client = new \B4N1\Secrets\SecretsClient();
 echo $client->version();
 ```
 
-### يذهب
+### Go
 ```go
 import b4n1secrets "github.com/B4N1-com/b4n1-secrets/sdks/go"
 client := b4n1secrets.NewClient()
@@ -83,7 +86,7 @@ v, _ := client.Version()
 fmt.Println(v)
 ```
 
-## استخدام سطر الأوامر
+## CLI الاستخدام
 
 ```bash
 # Initialize a vault
@@ -110,7 +113,7 @@ b4n1-secrets close .secrets
 
 ## إعدادات
 
-يقوم SDK بحل الملف الثنائي الأصلي تلقائيًا. التجاوز باستخدام متغير البيئة:
+ال SDK يحل الثنائي الأصلي تلقائيًا. التجاوز باستخدام متغير البيئة:
 
 ```bash
 export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
@@ -119,7 +122,7 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 ## نموذج الأمان
 
 - **mlock**: المفتاح الرئيسي مقفل في ذاكرة الوصول العشوائي (غير قابل للتبديل إلى القرص)
-- **تصفير**: يتم مسح المفاتيح عند إغلاقها
+- **Zeroize**: يتم مسح المفاتيح عند إغلاقها
 - **التشفير حسب القيمة**: يتم تشفير كل سر بشكل مستقل
 - **`run` الفعل**: الأسرار التي يتم إدخالها على شكل env vars للعمليات الفرعية - لا تمر أبدًا عبر stdout/terminal
 - **لا توجد شبكة**: غير متصل بالإنترنت بالكامل، ولا يوجد قياس عن بعد، ولا توجد سحابة
@@ -128,10 +131,10 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 
 | منصة | أبنية |
 |----------|---------------|
-| لينكس | x86_64, aarch64 |
-| ماك | x86_64, الذراع64 |
-| ويندوز | x86_64 |
+| Linux | x86_64, aarch64, x86 |
+| macOS | x86_64, الذراع64 |
+| Windows | x86_64, x86 |
 
 ## رخصة
 
-ترخيص مصدر الأعمال 1.1 — راجع LICENSE وEULA.txt.
+ترخيص مصدر الأعمال 1.1 — راجع الترخيص و EULA.رسالة قصيرة.

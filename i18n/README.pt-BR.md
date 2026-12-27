@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../b4n1secrets_presentation.png" alt="B4N1 Secrets — Sovereign offline vault" width="100%">
+</p>
+
 # b4n1-secrets
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
@@ -6,9 +10,7 @@
 
 Cofre offline soberano — segredos criptografados que podem ser confirmados.
 
-![b4n1-secrets](b4n1secrets_presentation.png)
-
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
@@ -23,24 +25,25 @@ Cofre offline soberano — segredos criptografados que podem ser confirmados.
 
 **b4n1-secrets** é um cofre secreto independente e offline. Cada valor é criptografado individualmente (XChaCha20-Poly1305 + Argon2id) e armazenado em um único arquivo YAML (`secrets.enc.yaml`) que você compromete com o git. A senha nunca toca o disco - ela reside apenas na RAM por meio de um daemon e `close` limpa.
 
-Sem SaaS. Sem nuvem. Sem telemetria. Um binário nativo, sete wrappers SDK.
+Sem SaaS. Sem nuvem. Sem telemetria. Um binário nativo, sete SDK invólucros.
 
 ## Instalação — 7 registros, 1 núcleo
 
 | Registro | Linguagem | Pacote | Comando |
 |----------|----------|---------|---------|
 | PyPI | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
-| npm | Node.js | @b4n1/segredos | `npm install b4n1-secrets` |
-| NuGet | .NET/C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
-| Ruby Gems | Rubi | b4n1-secrets | `gem install b4n1-secrets` |
-| Empacotador | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
-| Ir | Vá para 1,21+ | b4n1-secrets/sdks/go | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| npm | Node.js | b4n1-secrets | `npm install b4n1-secrets` |
+| NuGet | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
+| RubyGems | Ruby | b4n1-secrets | `gem install b4n1-secrets` |
+| Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
+| Go | Go 1.21+ | b4n1-secrets/sdks/go | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| Maven Central | Java 11+ | com.b4n1:b4n1-secrets | `com.b4n1:b4n1-secrets:0.1.5` (0.1.10 pendente lá) |
 
-Todos os pacotes usam o mesmo núcleo nativo (pré-compilado, sem necessidade de compilador). Os SDKs são wrappers finos que executam o binário baixado do release do GitHub.
+Todos os pacotes usam o mesmo núcleo nativo (pré-compilado, sem necessidade de compilador). Os SDKs são thin wrappers que geram o binário baixado do GitHub liberação no primeiro uso e verificado em relação ao seu `SHA256SUMS`.
 
 ## Início rápido
 
-### Pitão
+### Python
 ```python
 from b4n1secrets import SecretsClient
 client = SecretsClient()
@@ -55,14 +58,14 @@ const client = new SecretsClient();
 console.log(client.version());
 ```
 
-### .NET/C#
+### .NET / C#
 ```csharp
 using B4N1.Secrets;
 var client = new SecretsClient();
 Console.WriteLine(client.Version());
 ```
 
-### Rubi
+### Ruby
 ```ruby
 require 'b4n1secrets'
 client = B4n1Secrets::Client.new
@@ -75,7 +78,7 @@ $client = new \B4N1\Secrets\SecretsClient();
 echo $client->version();
 ```
 
-### Ir
+### Go
 ```go
 import b4n1secrets "github.com/B4N1-com/b4n1-secrets/sdks/go"
 client := b4n1secrets.NewClient()
@@ -83,7 +86,7 @@ v, _ := client.Version()
 fmt.Println(v)
 ```
 
-## Uso CLI
+## CLI Uso
 
 ```bash
 # Initialize a vault
@@ -128,10 +131,10 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 
 | Plataforma | Arquiteturas |
 |----------|---------------|
-| Linux | x86_64, aarch64 |
-| macOS | x86_64, braço64 |
-| Windows | x86_64 |
+| Linux | x86_64, aarch64, x86 |
+| macOS | x86_64, arm64 |
+| Windows | x86_64, x86 |
 
 ## Licença
 
-Licença de origem comercial 1.1 — consulte LICENSE e EULA.txt.
+Licença de fonte comercial 1.1 - consulte LICENÇA e EULA.TXT.

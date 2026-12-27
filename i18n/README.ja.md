@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../b4n1secrets_presentation.png" alt="B4N1 Secrets — Sovereign offline vault" width="100%">
+</p>
+
 # b4n1-secrets
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
@@ -6,9 +10,7 @@
 
 Sovereign Offline Vault — コミット可能な暗号化されたシークレット。
 
-![b4n1-secrets](b4n1secrets_presentation.png)
-
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
@@ -23,24 +25,25 @@ Sovereign Offline Vault — コミット可能な暗号化されたシークレ�
 
 **b4n1-secrets** は、自己完結型のオフラインファーストの Secret Vault です。すべての値は個別に暗号化され (XChaCha20-Poly1305 + Argon2id)、単一の YAML ファイルに保存されます (`secrets.enc.yaml`) git にコミットします。パスフレーズはディスクに触れることはありません。デーモンを介して RAM 内にのみ存在します。 `close` それを拭きます。
 
-SaaS はありません。雲はありません。テレメトリはありません。 1 つのネイティブ バイナリ、7 つの SDK ラッパー。
+SaaS はありません。雲はありません。テレメトリはありません。ネイティブ バイナリ 1 つ、ネイティブ バイナリ 7 つ SDK ラッパー。
 
 ## インストール — 7 レジストリ、1 コア
 
 | レジストリ | 言語 | パッケージ | 指示 |
 |----------|----------|---------|---------|
-| PyPI | Python 3.8以降 | b4n1-secrets | `pip install b4n1-secrets` |
-| npm | Node.js | @b4n1/秘密 | `npm install b4n1-secrets` |
+| PyPI | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
+| npm | Node.js | b4n1-secrets | `npm install b4n1-secrets` |
 | NuGet | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
-| ルビージェムズ | ルビー | b4n1-secrets | `gem install b4n1-secrets` |
-| 梱包担当者 | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
-| 行く | ゴー 1.21+ | b4n1-secrets/sdks/go | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| RubyGems | Ruby | b4n1-secrets | `gem install b4n1-secrets` |
+| Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
+| Go | Go 1.21+ | b4n1-secrets/sdks/go | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| Maven 中央 | Java 11+ | コム。b4n1:b4n1-secrets | `com.b4n1:b4n1-secrets:0.1.5` (0.1.10は保留中です) |
 
-すべてのパッケージは同じネイティブ コアを使用します (コンパイル済み、コンパイラは必要ありません)。SDK は、GitHub リリースからダウンロードしたバイナリを起動する薄いラッパーです。
+すべてのパッケージは同じネイティブ コア (コンパイル済み、コンパイラーは不要) を使用します。 SDK は、からダウンロードされたバイナリを生成する薄いラッパーです。 GitHub 最初の使用時にリリースされ、その `SHA256SUMS`。
 
 ## クイックスタート
 
-### パイソン
+### Python
 ```python
 from b4n1secrets import SecretsClient
 client = SecretsClient()
@@ -62,7 +65,7 @@ var client = new SecretsClient();
 Console.WriteLine(client.Version());
 ```
 
-### ルビー
+### Ruby
 ```ruby
 require 'b4n1secrets'
 client = B4n1Secrets::Client.new
@@ -75,7 +78,7 @@ $client = new \B4N1\Secrets\SecretsClient();
 echo $client->version();
 ```
 
-### 行く
+### Go
 ```go
 import b4n1secrets "github.com/B4N1-com/b4n1-secrets/sdks/go"
 client := b4n1secrets.NewClient()
@@ -83,7 +86,7 @@ v, _ := client.Version()
 fmt.Println(v)
 ```
 
-## CLIの使用法
+## CLI 使用法
 
 ```bash
 # Initialize a vault
@@ -110,7 +113,7 @@ b4n1-secrets close .secrets
 
 ## 構成
 
-SDK はネイティブ バイナリを自動的に解決します。環境変数でオーバーライドします。
+の SDK ネイティブバイナリを自動的に解決します。環境変数でオーバーライドします。
 
 ```bash
 export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
@@ -128,10 +131,10 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 
 | プラットフォーム | アーキテクチャ |
 |----------|---------------|
-| Linux | x86_64、aarch64 |
+| Linux | x86_64、aarch64、x86 |
 | macOS | x86_64、arm64 |
-| 窓 | x86_64 |
+| Windows | x86_64、x86 |
 
 ## ライセンス
 
-ビジネス ソース ライセンス 1.1 — LICENSE および EULA.txt を参照してください。
+ビジネス ソース ライセンス 1.1 — 「ライセンス」および「ライセンス」を参照 EULA。TXT。

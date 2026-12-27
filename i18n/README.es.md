@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../b4n1secrets_presentation.png" alt="B4N1 Secrets — Sovereign offline vault" width="100%">
+</p>
+
 # b4n1-secrets
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
@@ -6,9 +10,7 @@
 
 Bóveda soberana fuera de línea: secretos cifrados comprometibles.
 
-![b4n1-secrets](b4n1secrets_presentation.png)
-
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
@@ -23,24 +25,25 @@ Bóveda soberana fuera de línea: secretos cifrados comprometibles.
 
 **b4n1-secrets** es una bóveda secreta autónoma y fuera de línea. Cada valor se cifra individualmente (XChaCha20-Poly1305 + Argon2id) y se almacena en un único archivo YAML (`secrets.enc.yaml`) que te comprometes con git. La frase de contraseña nunca toca el disco; sólo vive en la RAM a través de un demonio, y `close` lo limpia.
 
-Sin SaaS. Ninguna nube. Sin telemetría. Un binario nativo, siete contenedores SDK.
+Sin SaaS. Ninguna nube. Sin telemetría. Un binario nativo, siete SDK envoltorios.
 
 ## Instalación: 7 registros, 1 núcleo
 
 | Registro | Idioma | Paquete | Dominio |
 |----------|----------|---------|---------|
-| PyPI | Pitón 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
-| npm | Nodo.js | @b4n1/misterios | `npm install b4n1-secrets` |
-| NuGet | .NET/C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
-| rubígemas | Rubí | b4n1-secrets | `gem install b4n1-secrets` |
-| empaquetador | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
-| Ir | Ir 1.21+ | b4n1-secrets/sdks/ir | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| PyPI | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
+| npm | Node.js | b4n1-secrets | `npm install b4n1-secrets` |
+| NuGet | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
+| RubyGems | Ruby | b4n1-secrets | `gem install b4n1-secrets` |
+| Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
+| Go | Go 1.21+ | b4n1-secrets/sdks/ir | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| Maven Central | Java 11+ | com.b4n1:b4n1-secrets | `com.b4n1:b4n1-secrets:0.1.5` (0.1.10 pendiente ahí) |
 
-Todos los paquetes usan el mismo núcleo nativo (precompilado, no se necesita compilador). Los SDK son envoltorios finos que ejecutan el binario descargado del release de GitHub.
+Todos los paquetes utilizan el mismo núcleo nativo (precompilado, no se necesita compilador). Los SDK son contenedores delgados que generan el binario descargado del GitHub lanzamiento en el primer uso y verificado contra su `SHA256SUMS`.
 
 ## Inicio rápido
 
-### Pitón
+### Python
 ```python
 from b4n1secrets import SecretsClient
 client = SecretsClient()
@@ -48,21 +51,21 @@ print(client.version())
 print(client.list(".secrets"))
 ```
 
-### Nodo.js
+### Node.js
 ```javascript
 const { SecretsClient } = require('b4n1-secrets');
 const client = new SecretsClient();
 console.log(client.version());
 ```
 
-### .NET/C#
+### .NET / C#
 ```csharp
 using B4N1.Secrets;
 var client = new SecretsClient();
 Console.WriteLine(client.Version());
 ```
 
-### Rubí
+### Ruby
 ```ruby
 require 'b4n1secrets'
 client = B4n1Secrets::Client.new
@@ -75,7 +78,7 @@ $client = new \B4N1\Secrets\SecretsClient();
 echo $client->version();
 ```
 
-### Ir
+### Go
 ```go
 import b4n1secrets "github.com/B4N1-com/b4n1-secrets/sdks/go"
 client := b4n1secrets.NewClient()
@@ -83,7 +86,7 @@ v, _ := client.Version()
 fmt.Println(v)
 ```
 
-## Uso de CLI
+## CLI Uso
 
 ```bash
 # Initialize a vault
@@ -128,10 +131,10 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 
 | Plataforma | Arquitecturas |
 |----------|---------------|
-| linux | x86_64, aarch64 |
-| macos | x86_64, brazo64 |
-| ventanas | x86_64 |
+| Linux | x86_64, aarch64, x86 |
+| macOS | x86_64, arm64 |
+| Windows | x86_64, x86 |
 
 ## Licencia
 
-Licencia de origen empresarial 1.1: consulte LICENCIA y CLUF.txt.
+Licencia Business Source 1.1: consulte LICENCIA y EULA.TXT.

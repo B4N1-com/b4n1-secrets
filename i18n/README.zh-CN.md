@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../b4n1secrets_presentation.png" alt="B4N1 Secrets — Sovereign offline vault" width="100%">
+</p>
+
 # b4n1-secrets
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
@@ -6,9 +10,7 @@
 
 主权离线保管库——可提交的加密秘密。
 
-！[b4n1-secrets](b4n1secrets_presentation.png)
-
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
@@ -23,20 +25,21 @@
 
 **b4n1-secrets** 是一个独立的、离线优先的秘密金库。每个值都单独加密（XChaCha20-Poly1305 + Argon2id）并存储在单个 YAML 文件中（`secrets.enc.yaml`）您承诺使用 git。密码短语永远不会接触磁盘——它仅通过守护进程存在于 RAM 中，并且 `close` 擦拭它。
 
-没有SaaS。没有云。没有遥测。一个本机二进制文件、七个 SDK 包装器。
+没有SaaS。没有云。没有遥测。一个本机二进制文件，七个 SDK 包装纸。
 
 ## 安装 — 7 个注册表，1 个核心
 
 | 登记处 | 语言 | 包裹 | 命令 |
 |----------|----------|---------|---------|
-| 皮伊 | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
-| 新项目管理 | Node.js | @b4n1/秘密 | `npm install b4n1-secrets` |
-| 努格特 | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
-| 红宝石 | 红宝石 | b4n1-secrets | `gem install b4n1-secrets` |
-| 包装学家 | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
-| 去 | 去1.21+ | b4n1-secrets/sdks/去 | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| PyPI | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
+| npm | Node.js | b4n1-secrets | `npm install b4n1-secrets` |
+| NuGet | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
+| RubyGems | Ruby | b4n1-secrets | `gem install b4n1-secrets` |
+| Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
+| Go | Go 1.21+ | b4n1-secrets/sdks/去 | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| Maven 中央 | Java 11+ | com.b4n1:b4n1-secrets | `com.b4n1:b4n1-secrets:0.1.5` （0.1.10 待定） |
 
-所有软件包都附带相同的本机核心（预编译，无需编译器）。 SDK 是生成捆绑二进制文件的薄包装器。
+所有包都使用相同的本机核心（预编译，无需编译器）。 SDK 是薄包装器，生成从下载的二进制文件 GitHub 首次使用时发布并根据其进行验证 `SHA256SUMS`。
 
 ## 快速入门
 
@@ -62,7 +65,7 @@ var client = new SecretsClient();
 Console.WriteLine(client.Version());
 ```
 
-### 红宝石
+### Ruby
 ```ruby
 require 'b4n1secrets'
 client = B4n1Secrets::Client.new
@@ -75,7 +78,7 @@ $client = new \B4N1\Secrets\SecretsClient();
 echo $client->version();
 ```
 
-### 去
+### Go
 ```go
 import b4n1secrets "github.com/B4N1-com/b4n1-secrets/sdks/go"
 client := b4n1secrets.NewClient()
@@ -110,7 +113,7 @@ b4n1-secrets close .secrets
 
 ## 配置
 
-SDK 自动解析本机二进制文件。使用环境变量覆盖：
+这 SDK 自动解析本机二进制文件。使用环境变量覆盖：
 
 ```bash
 export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
@@ -128,10 +131,10 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 
 | 平台 | 架构 |
 |----------|---------------|
-| Linux | x86_64、aarch64 |
+| Linux | x86_64、aarch64、x86 |
 | macOS | x86_64、arm64 |
-| 视窗 | x86_64 |
+| Windows | x86_64, x86 |
 
 ## 执照
 
-商业源许可证 1.1 — 请参阅 LICENSE 和 EULA.txt。
+商业源许可证 1.1 — 请参阅许可证和 EULA。TXT。

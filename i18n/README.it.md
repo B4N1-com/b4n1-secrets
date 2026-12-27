@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="../b4n1secrets_presentation.png" alt="B4N1 Secrets — Sovereign offline vault" width="100%">
+</p>
+
 # b4n1-secrets
 
 [English](../README.md) · [Español](README.es.md) · [Deutsch](README.de.md) · [Français](README.fr.md) · [Italiano](README.it.md) · [Português (BR)](README.pt-BR.md) · [Русский](README.ru.md) · [العربية](README.ar.md) · [हिन्दी](README.hi.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [中文](README.zh-CN.md)
@@ -6,9 +10,7 @@
 
 Deposito offline sovrano: segreti crittografati confermabili.
 
-![b4n1-secrets](b4n1secrets_presentation.png)
-
-[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
+[![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
 [![PyPI](https://img.shields.io/pypi/v/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![PyPI downloads](https://img.shields.io/pypi/dm/b4n1-secrets.svg)](https://pypi.org/project/b4n1-secrets/)
 [![Pepy downloads](https://img.shields.io/pepy/dt/b4n1-secrets.svg)](https://pepy.tech/project/b4n1-secrets)
@@ -23,24 +25,25 @@ Deposito offline sovrano: segreti crittografati confermabili.
 
 **b4n1-secrets** è un caveau segreto autonomo, offline-first. Ogni valore viene crittografato individualmente (XChaCha20-Poly1305 + Argon2id) e archiviato in un singolo file YAML (`secrets.enc.yaml`) che ti impegni su git. La passphrase non tocca mai il disco: risiede solo nella RAM tramite un demone e `close` lo pulisce.
 
-Niente SaaS. Nessuna nuvola. Nessuna telemetria. Un binario nativo, sette wrapper SDK.
+Niente SaaS. Nessuna nuvola. Nessuna telemetria. Un binario nativo, sette SDK involucri.
 
 ## Installazione: 7 registri, 1 core
 
 | Registro | Lingua | Pacchetto | Comando |
 |----------|----------|---------|---------|
 | PyPI | Python 3.8+ | b4n1-secrets | `pip install b4n1-secrets` |
-| npm | Node.js | @b4n1/segreti | `npm install b4n1-secrets` |
-| NuGet | .NET/C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
-| RubyGems | Rubino | b4n1-secrets | `gem install b4n1-secrets` |
-| Packagista | PHP7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
-| Andare | Vai 1.21+ | b4n1-secrets/sdks/vai | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| npm | Node.js | b4n1-secrets | `npm install b4n1-secrets` |
+| NuGet | .NET / C# | b4n1.secrets | `dotnet add package b4n1.secrets` |
+| RubyGems | Ruby | b4n1-secrets | `gem install b4n1-secrets` |
+| Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
+| Go | Go 1.21+ | b4n1-secrets/sdks/vai | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| Maven Centrale | Java 11+ | com.b4n1:b4n1-secrets | `com.b4n1:b4n1-secrets:0.1.5` (0.1.10 in sospeso lì) |
 
-Tutti i pacchetti vengono forniti con lo stesso core nativo (precompilato, non è necessario alcun compilatore). Gli SDK sono wrapper sottili che generano il file binario in bundle.
+Tutti i pacchetti utilizzano lo stesso core nativo (precompilato, non è necessario alcun compilatore). Gli SDK sono wrapper sottili che generano il file binario scaricato dal file GitHub rilasciato al primo utilizzo e verificato rispetto al suo `SHA256SUMS`.
 
 ## Avvio rapido
 
-### Pitone
+### Python
 ```python
 from b4n1secrets import SecretsClient
 client = SecretsClient()
@@ -55,14 +58,14 @@ const client = new SecretsClient();
 console.log(client.version());
 ```
 
-### .NET/C#
+### .NET / C#
 ```csharp
 using B4N1.Secrets;
 var client = new SecretsClient();
 Console.WriteLine(client.Version());
 ```
 
-### Rubino
+### Ruby
 ```ruby
 require 'b4n1secrets'
 client = B4n1Secrets::Client.new
@@ -75,7 +78,7 @@ $client = new \B4N1\Secrets\SecretsClient();
 echo $client->version();
 ```
 
-### Andare
+### Go
 ```go
 import b4n1secrets "github.com/B4N1-com/b4n1-secrets/sdks/go"
 client := b4n1secrets.NewClient()
@@ -83,7 +86,7 @@ v, _ := client.Version()
 fmt.Println(v)
 ```
 
-## Utilizzo della CLI
+## CLI Utilizzo
 
 ```bash
 # Initialize a vault
@@ -110,7 +113,7 @@ b4n1-secrets close .secrets
 
 ## Configurazione
 
-L'SDK risolve automaticamente il file binario nativo. Sostituisci con una variabile di ambiente:
+IL SDK risolve automaticamente il binario nativo. Sostituisci con una variabile di ambiente:
 
 ```bash
 export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
@@ -128,10 +131,10 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 
 | Piattaforma | Architetture |
 |----------|---------------|
-| Linux | x86_64, aarch64 |
+| Linux | x86_64, aarch64, x86 |
 | macOS | x86_64, arm64 |
-| Finestre | x86_64 |
+| Windows | x86_64, x86 |
 
 ## Licenza
 
-Licenza Business Source 1.1: vedere LICENZA e EULA.txt.
+Licenza Business Source 1.1: vedere LICENZA e EULA.TXT.
