@@ -37,6 +37,7 @@ No SaaS. No cloud. No telemetry. One native binary, seven SDK wrappers.
 | RubyGems | Ruby | b4n1-secrets | `gem install b4n1-secrets` |
 | Packagist | PHP 7.4+ | b4n1/b4n1-secrets | `composer require b4n1/b4n1-secrets` |
 | Go | Go 1.21+ | b4n1-secrets/sdks/go | `go get github.com/B4N1-com/b4n1-secrets/sdks/go` |
+| Maven Central | Java 11+ | com.b4n1:b4n1-secrets | `com.b4n1:b4n1-secrets:0.1.5` (0.1.10 pending there) |
 
 All packages use the same native core (pre-compiled, no compiler needed). The SDKs are thin wrappers that spawn the binary downloaded from the GitHub release on first use and verified against its `SHA256SUMS`.
 
@@ -130,9 +131,9 @@ export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 
 | Platform | Architectures |
 |----------|---------------|
-| Linux | x86_64, aarch64 |
+| Linux | x86_64, aarch64, x86 |
 | macOS | x86_64, arm64 |
-| Windows | x86_64 |
+| Windows | x86_64, x86 |
 
 ## License
 
