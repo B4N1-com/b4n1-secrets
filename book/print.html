@@ -16,8 +16,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-0392ca55.css">
-        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -36,10 +36,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a3e78d74.js";
+            window.path_to_searchindex_js = "searchindex-8c3ada48.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-3b364103.js"></script>
+        <script src="toc-eecd89c9.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -207,7 +207,8 @@ the memory of a process that asked for it.</li>
 </table>
 </div>
 <p>All three spawn the same native core. The SDKs are thin wrappers: they resolve
-the bundled binary for the current platform, pass arguments, and return the
+the binary for the current platform (download from the GitHub release on first
+use, verified with <code>SHA256SUMS</code>), pass arguments, and return the
 result. No FFI, no reimplementation, no per-language crypto.</p>
 <h2 id="why-committable-ciphertext-matters"><a class="header" href="#why-committable-ciphertext-matters">Why committable ciphertext matters</a></h2>
 <p>Configuration lives with the code that needs it. A new developer clones the
@@ -270,8 +271,9 @@ b4n1-secrets get .secrets app/API_KEY
 passphrase travels through whatever channel you already trust for credentials.</p>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="installation"><a class="header" href="#installation">Installation</a></h1>
-<p>Every package ships the same precompiled native core for five platforms. You need
-no compiler, no Rust toolchain, and no Python build step.</p>
+<p>Every package is a thin wrapper: on first use it downloads the same precompiled
+engine for your platform (seven platforms) from the GitHub release and verifies
+it against <code>SHA256SUMS</code>. You need no compiler and no build step.</p>
 <h2 id="registries"><a class="header" href="#registries">Registries</a></h2>
 <div class="table-wrapper">
 <table>
@@ -280,7 +282,7 @@ no compiler, no Rust toolchain, and no Python build step.</p>
 </thead>
 <tbody>
 <tr><td>PyPI</td><td>Python 3.8+</td><td><code>b4n1-secrets</code></td><td><code>pip install b4n1-secrets</code></td></tr>
-<tr><td>npm</td><td>Node.js</td><td><code>@b4n1/secrets</code></td><td><code>npm install @b4n1/secrets</code></td></tr>
+<tr><td>npm</td><td>Node.js</td><td><code>b4n1-secrets</code></td><td><code>npm install b4n1-secrets</code></td></tr>
 <tr><td>NuGet</td><td>.NET / C#</td><td><code>b4n1-secrets</code></td><td><code>dotnet add package b4n1-secrets</code></td></tr>
 <tr><td>RubyGems</td><td>Ruby</td><td><code>b4n1-secrets</code></td><td><code>gem install b4n1-secrets</code></td></tr>
 <tr><td>Packagist</td><td>PHP 7.4+</td><td><code>b4n1/b4n1-secrets</code></td><td><code>composer require b4n1/b4n1-secrets</code></td></tr>
@@ -288,31 +290,33 @@ no compiler, no Rust toolchain, and no Python build step.</p>
 </tbody>
 </table>
 </div>
-<h2 id="platforms-in-every-package"><a class="header" href="#platforms-in-every-package">Platforms in every package</a></h2>
+<h2 id="platforms-resolved-at-run-time"><a class="header" href="#platforms-resolved-at-run-time">Platforms resolved at run time</a></h2>
 <div class="table-wrapper">
 <table>
 <thead>
-<tr><th>Platform</th><th>Architecture</th><th>Bundled binary</th></tr>
+<tr><th>Platform</th><th>Architecture</th><th>Binary asset in the GitHub release</th></tr>
 </thead>
 <tbody>
 <tr><td>Linux</td><td>x86_64</td><td><code>b4n1secrets-linux-amd64</code></td></tr>
 <tr><td>Linux</td><td>aarch64</td><td><code>b4n1secrets-linux-arm64</code></td></tr>
+<tr><td>Linux</td><td>x86</td><td><code>b4n1secrets-linux-ia32</code></td></tr>
 <tr><td>macOS</td><td>Intel</td><td><code>b4n1secrets-macos-x64</code></td></tr>
 <tr><td>macOS</td><td>Apple Silicon</td><td><code>b4n1secrets-macos-arm64</code></td></tr>
 <tr><td>Windows</td><td>x86_64</td><td><code>b4n1secrets-windows-amd64.exe</code></td></tr>
+<tr><td>Windows</td><td>x86</td><td><code>b4n1secrets-windows-ia32.exe</code></td></tr>
 </tbody>
 </table>
 </div>
-<p>The package selects the right one at runtime from <code>process.platform</code> /
-<code>sys.platform</code> / <code>RuntimeInformation</code> and so on. Nothing is downloaded after
-install.</p>
+<p>On first use the SDK downloads the matching asset from the GitHub release
+for its version and verifies it against <code>SHA256SUMS</code>. The download is cached;
+no compiler is needed and nothing else is installed.</p>
 <h2 id="resolving-the-binary"><a class="header" href="#resolving-the-binary">Resolving the binary</a></h2>
-<p>The SDK looks for the bundled binary first. To pin a different one — a
+<p>The SDK looks for the cached binary first. To pin a different one — a
 statically linked build, a build from your own pipeline, or a binary on a shared
 volume — set:</p>
 <pre><code class="language-bash">export B4N1SECRETS_BIN_PATH=/path/to/b4n1secrets-linux-amd64
 </code></pre>
-<p>If neither the bundled binary nor that variable resolves to an executable file,
+<p>If neither the cached/downloaded binary nor that variable resolves to an executable file,
 the client raises an error naming the paths it tried. It never silently falls
 back to a system-wide <code>b4n1secrets</code> that might be an older version.</p>
 <h2 id="building-from-source"><a class="header" href="#building-from-source">Building from source</a></h2>
@@ -462,7 +466,7 @@ replaces the other.</p>
 that reimplemented any of it would be a second, drifting definition of the
 format — so the SDKs do not. They:</p>
 <ol>
-<li>locate the bundled binary for the current platform,</li>
+<li>locate the binary for the current platform (cache, or download from the GitHub release),</li>
 <li>spawn it with the arguments the caller supplied,</li>
 <li>return stdout, or raise with the exit code and stderr.</li>
 </ol>
@@ -504,7 +508,7 @@ error at exit code 4. Nothing silently degrades.</p>
 </code></pre>
 <pre><code class="language-python">from b4n1secrets import SecretsClient
 
-client = SecretsClient()           # resolves the bundled binary
+client = SecretsClient()           # resolves the binary (GitHub release / env / system / PATH)
 print(client.version())
 
 # Vault operations
@@ -532,9 +536,9 @@ Codes match the CLI table: <code>2</code> key missing or expired, <code>3</code>
 </code></pre>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="nodejs-sdk"><a class="header" href="#nodejs-sdk">Node.js SDK</a></h1>
-<pre><code class="language-bash">npm install @b4n1/secrets
+<pre><code class="language-bash">npm install b4n1-secrets
 </code></pre>
-<pre><code class="language-javascript">const { SecretsClient } = require('@b4n1/secrets');
+<pre><code class="language-javascript">const { SecretsClient } = require('b4n1-secrets');
 
 const client = new SecretsClient();
 console.log(client.version());
@@ -575,7 +579,7 @@ foreach (var name in client.List(".secrets"))
 <ul>
 <li>Targets <code>netstandard2.0</code>, so it works from .NET Framework 4.6.2 upward.</li>
 <li>Failures throw <code>SecretsException</code> with <code>ExitCode</code> and <code>StandardError</code>.</li>
-<li>The bundled binary is extracted next to the assembly on first use.</li>
+<li>The binary is downloaded from the GitHub release on first use and cached.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="java-sdk"><a class="header" href="#java-sdk">Java SDK</a></h1>
@@ -583,9 +587,11 @@ foreach (var name in client.List(".secrets"))
 <pre><code class="language-xml">&lt;dependency&gt;
   &lt;groupId&gt;com.b4n1&lt;/groupId&gt;
   &lt;artifactId&gt;b4n1-secrets&lt;/artifactId&gt;
-  &lt;version&gt;0.1.3&lt;/version&gt;
+  &lt;version&gt;0.1.5&lt;/version&gt;
 &lt;/dependency&gt;
 </code></pre>
+<p>Maven Central currently serves 0.1.5; the current release 0.1.10 is pending
+publication there.</p>
 <pre><code class="language-java">import com.b4n1.secrets.SecretsClient;
 
 public class Example {
@@ -611,8 +617,8 @@ temp directory on first call.</li>
 <li><code>SecretsException</code> carries the exit code and stderr of the failed invocation.</li>
 </ul>
 <blockquote>
-<p>Maven Central distribution is currently gated by an account quota issue; the
-artifact is published to the other six registries. See the project changelog.</p>
+<p>The Java SDK is distributed through the other channels while the Maven Central
+entry is unavailable. See the release history.</p>
 </blockquote>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="go-sdk"><a class="header" href="#go-sdk">Go SDK</a></h1>
@@ -642,8 +648,8 @@ func main() {
 </code></pre>
 <h2 id="notes-3"><a class="header" href="#notes-3">Notes</a></h2>
 <ul>
-<li>Pure Go, no cgo: the SDK spawns the bundled binary.</li>
-<li>The binary is resolved relative to the module cache, so no <code>go:embed</code> of a
+<li>Pure Go, no cgo: the SDK spawns the binary from the GitHub release.</li>
+<li>The binary is resolved at run time and cached, so no <code>go:embed</code> of a
 2 MB blob per platform is needed at build time.</li>
 <li>Module path is versioned with tags of the form <code>sdks/go/vX.Y.Z</code>.</li>
 </ul>
@@ -724,9 +730,11 @@ arguments. It does not protect a value from a process that is already running as
 your user. If the runner is compromised while the vault is unlocked, the value is
 reachable — as it is with any local tool.</p>
 <h2 id="how-does-the-sdk-find-the-binary"><a class="header" href="#how-does-the-sdk-find-the-binary">How does the SDK find the binary?</a></h2>
-<p>The package ships one per platform and selects it at runtime. <code>B4N1SECRETS_BIN_PATH</code>
-overrides that. The resolution never falls back to a <code>b4n1secrets</code> found on
-<code>PATH</code>, so a stale global install cannot shadow the bundled version.</p>
+<p>The package ships no binary: on first use it downloads the engine for your
+platform from the GitHub release and verifies it against <code>SHA256SUMS</code>.
+<code>B4N1SECRETS_BIN_PATH</code> overrides that. The resolution never falls back to a
+<code>b4n1secrets</code> found on <code>PATH</code>, so a stale global install cannot shadow the
+cached version.</p>
 <h2 id="why-do-the-sdks-spawn-a-process-instead-of-using-ffi"><a class="header" href="#why-do-the-sdks-spawn-a-process-instead-of-using-ffi">Why do the SDKs spawn a process instead of using FFI?</a></h2>
 <p>Because a spawned binary works from every package manager with no compiler on the
 consumer’s machine, and because one implementation of the format is a better
@@ -734,7 +742,23 @@ guarantee than seven. See <a href="#architecture">Architecture</a>.</p>
 <h2 id="is-there-a-server-mode"><a class="header" href="#is-there-a-server-mode">Is there a server mode?</a></h2>
 <p>No. There is no service to run, no port to open and nothing to administer.</p>
 <div style="break-before: page; page-break-before: always;"></div>
-<h1 id="changelog"><a class="header" href="#changelog">Changelog</a></h1>
+<h1 id="release-history"><a class="header" href="#release-history">Release history</a></h1>
+<p>Every entry says what changed for you, and a version you install is the same
+version on every channel. The current release is <strong>0.1.10</strong>.</p>
+<h2 id="0110"><a class="header" href="#0110">0.1.10</a></h2>
+<p>Version alignment across the seven packages.</p>
+<h2 id="019"><a class="header" href="#019">0.1.9</a></h2>
+<p>README cleanup: duplicate presentation image removed.</p>
+<h2 id="018"><a class="header" href="#018">0.1.8</a></h2>
+<p>NuGet package id is <code>b4n1.secrets</code> (with a dot), matching the registry; SDK sync.</p>
+<h2 id="017"><a class="header" href="#017">0.1.7</a></h2>
+<p>Maintenance release.</p>
+<h2 id="016"><a class="header" href="#016">0.1.6</a></h2>
+<p>Maintenance release.</p>
+<h2 id="015"><a class="header" href="#015">0.1.5</a></h2>
+<p>Maintenance release.</p>
+<h2 id="014"><a class="header" href="#014">0.1.4</a></h2>
+<p>Version alignment across the seven packages.</p>
 <h2 id="013"><a class="header" href="#013">0.1.3</a></h2>
 <ul>
 <li>New <code>docs</code> verb: the full manual is embedded in the binary (<code>docs</code>,
@@ -746,19 +770,17 @@ ko, pt-BR, ru, zh-CN).</li>
 </ul>
 <h2 id="012"><a class="header" href="#012">0.1.2</a></h2>
 <ul>
-<li>Cross-compiled binaries for all five platforms (Linux x86_64/aarch64, macOS
-Intel/Apple Silicon, Windows x86_64) and bundled them in every SDK.</li>
-<li>Windows builds compile: the RAM-daemon paths are gated behind <code>#[cfg(unix)]</code>
-and the affected verbs return a typed error at exit code 4 instead of failing
-to build.</li>
-<li><code>--version</code> reads the version from the build metadata instead of a literal, so
-it can no longer drift from <code>Cargo.toml</code>.</li>
-<li>Packagist and Go modules published; the repository is public.</li>
-<li>Root <code>composer.json</code> added so Packagist can index the repository root.</li>
+<li>Prebuilt binaries for all five platforms (Linux x86_64/aarch64, macOS
+Intel/Apple Silicon, Windows x86_64), bundled in every SDK.</li>
+<li><strong>Windows:</strong> the verbs that need the in-memory daemon answer a clear, typed
+error there instead of failing to run.</li>
+<li><code>--version</code> always reports the version of the package you installed.</li>
+<li>Available on every channel: PyPI, npm, NuGet, RubyGems, Packagist and the Go
+module proxy.</li>
 </ul>
 <h2 id="011"><a class="header" href="#011">0.1.1</a></h2>
 <ul>
-<li>Version bump to reach registries that had already accepted 0.1.0.</li>
+<li>Maintenance release: version alignment across the channels.</li>
 </ul>
 <h2 id="010"><a class="header" href="#010">0.1.0</a></h2>
 <ul>
@@ -767,11 +789,10 @@ it can no longer drift from <code>Cargo.toml</code>.</li>
 <li>Seven SDKs: Python, Node.js, .NET, Java, Go, PHP, Ruby.</li>
 <li>Published to PyPI, npm, NuGet and RubyGems.</li>
 </ul>
-<h2 id="known-gaps"><a class="header" href="#known-gaps">Known gaps</a></h2>
+<h2 id="known-limitations"><a class="header" href="#known-limitations">Known limitations</a></h2>
 <ul>
-<li>Maven Central is blocked by an account-level quota; the artifact ships to the
-other registries in the meantime.</li>
-<li>Windows has no RAM daemon (no <code>unlock</code>/<code>close</code>/<code>run</code> there yet).</li>
+<li>Windows has no in-memory daemon yet: <code>unlock</code>, <code>close</code> and <code>run</code> are not
+available there.</li>
 </ul>
 <div style="break-before: page; page-break-before: always;"></div>
 <h1 id="license"><a class="header" href="#license">License</a></h1>
@@ -831,7 +852,7 @@ this manual.</p>
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-c22b7243.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 

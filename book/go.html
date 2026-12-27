@@ -15,8 +15,8 @@
         <link rel="icon" href="favicon-de23e50b.svg">
         <link rel="shortcut icon" href="favicon-8114d1fc.png">
         <link rel="stylesheet" href="css/variables-8adf115d.css">
-        <link rel="stylesheet" href="css/general-0392ca55.css">
-        <link rel="stylesheet" href="css/chrome-fc474251.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
         <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
 
         <!-- Fonts -->
@@ -35,10 +35,10 @@
             const path_to_root = "";
             const default_light_theme = "light";
             const default_dark_theme = "navy";
-            window.path_to_searchindex_js = "searchindex-a3e78d74.js";
+            window.path_to_searchindex_js = "searchindex-8c3ada48.js";
         </script>
         <!-- Start loading toc.js asap -->
-        <script src="toc-3b364103.js"></script>
+        <script src="toc-eecd89c9.js"></script>
     </head>
     <body>
     <div id="mdbook-help-container">
@@ -207,8 +207,8 @@ func main() {
 </code></pre>
 <h2 id="notes"><a class="header" href="#notes">Notes</a></h2>
 <ul>
-<li>Pure Go, no cgo: the SDK spawns the bundled binary.</li>
-<li>The binary is resolved relative to the module cache, so no <code>go:embed</code> of a
+<li>Pure Go, no cgo: the SDK spawns the binary from the GitHub release.</li>
+<li>The binary is resolved at run time and cached, so no <code>go:embed</code> of a
 2 MB blob per platform is needed at build time.</li>
 <li>Module path is versioned with tags of the form <code>sdks/go/vX.Y.Z</code>.</li>
 </ul>
@@ -261,7 +261,7 @@ func main() {
 
         <script src="clipboard-1626706a.min.js"></script>
         <script src="highlight-abc7f01d.js"></script>
-        <script src="book-c22b7243.js"></script>
+        <script src="book-609e4cb8.js"></script>
 
         <!-- Custom JS scripts -->
 
