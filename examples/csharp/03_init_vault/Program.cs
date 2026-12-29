@@ -1,0 +1,11 @@
+using System.Diagnostics; using System.IO;
+var d = Path.Combine(Path.GetTempPath(), "vault_" + Guid.NewGuid());
+Directory.CreateDirectory(d);
+var psi = new ProcessStartInfo("b4n1-secrets", "init " + d);
+psi.RedirectStandardInput = true; psi.RedirectStandardOutput = true; psi.RedirectStandardError = true; psi.UseShellExecute = false;
+var p = Process.Start(psi)!;
+p.StandardInput.Write("testpassphrase123\n"); p.StandardInput.Close();
+p.WaitForExit();
+Console.WriteLine("init rc: " + p.ExitCode);
+if (p.ExitCode != 0) throw new Exception("init failed");
+Console.WriteLine("OK");
