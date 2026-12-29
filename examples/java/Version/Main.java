@@ -1,5 +1,5 @@
 import com.b4n1.secrets.SecretsClient;
-public final class Version {
+public final class Main {
     public static void main(String[] args) throws Exception {
         SecretsClient c = new SecretsClient();
         String v = c.version().trim();
