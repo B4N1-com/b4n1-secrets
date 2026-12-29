@@ -1,6 +1,6 @@
 import com.b4n1.secrets.SecretsClient;
 import java.io.File;
-public final class InitVault {
+public final class Main {
     public static void main(String[] args) throws Exception {
         SecretsClient c = new SecretsClient();
         File d = new File(System.getProperty("java.io.tmpdir"), "vault_" + System.currentTimeMillis());
