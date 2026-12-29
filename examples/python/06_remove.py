@@ -1,6 +1,6 @@
 """b4n1-secrets example 6: remove a secret. No network."""
-import sys, tempfile
-sys.path.insert(0, "sdks/python")
+import sys, os, tempfile
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "sdks", "python"))
 from b4n1secrets import SecretsClient
 
 client = SecretsClient()

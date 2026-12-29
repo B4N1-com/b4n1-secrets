@@ -1,6 +1,6 @@
 """b4n1-secrets example 3: init a vault in a temp dir. No network."""
 import sys, tempfile, os
-sys.path.insert(0, "sdks/python")
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "sdks", "python"))
 from b4n1secrets import SecretsClient
 
 client = SecretsClient()
