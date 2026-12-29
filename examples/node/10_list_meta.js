@@ -1,0 +1,14 @@
+"use strict";
+const { execFileSync } = require("child_process");
+const fs = require("fs");
+const os = require("os");
+const path = require("node:path");
+const { getBinaryPath } = require(path.join(__dirname, "../../sdks/node"));
+const bin = getBinaryPath();
+const d = fs.mkdtempSync(os.tmpdir() + "/vault-");
+execFileSync(bin, ["init", d], { input: "testpassphrase123\n", encoding: "utf-8" });
+execFileSync(bin, ["unlock", d], { input: "testpassphrase123\n", encoding: "utf-8" });
+execFileSync(bin, ["set", d, "meta_key", "--value", "metaval"], { encoding: "utf-8" });
+const out = execFileSync(bin, ["list", d, "--meta"], { encoding: "utf-8" });
+console.log("list meta:", out.slice(0, 120));
+console.log("OK");

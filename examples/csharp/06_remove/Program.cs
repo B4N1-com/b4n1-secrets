@@ -1,0 +1,18 @@
+using System.Diagnostics; using System.IO;
+var d = Path.Combine(Path.GetTempPath(), "vault_" + Guid.NewGuid());
+Directory.CreateDirectory(d);
+Run("init " + d, "testpassphrase123\n");
+Run("unlock " + d, "testpassphrase123\n");
+Run("set " + d + " toremove --value val", null);
+var psi = new ProcessStartInfo("b4n1-secrets", "remove " + d + " toremove");
+psi.RedirectStandardOutput = true; psi.UseShellExecute = false;
+var p = Process.Start(psi)!; p.WaitForExit();
+Console.WriteLine("remove rc: " + p.ExitCode);
+Console.WriteLine("OK");
+static void Run(string args, string input) {
+    var psi = new ProcessStartInfo("b4n1-secrets", args);
+    psi.RedirectStandardInput = true; psi.RedirectStandardOutput = true; psi.RedirectStandardError = true; psi.UseShellExecute = false;
+    var p = Process.Start(psi)!;
+    if (input != null) { p.StandardInput.Write(input); p.StandardInput.Close(); }
+    p.WaitForExit();
+}

@@ -1,0 +1,16 @@
+"use strict";
+const { execFileSync } = require("child_process");
+const fs = require("fs");
+const os = require("os");
+const path = require("node:path");
+const { SecretsClient, getBinaryPath } = require(path.join(__dirname, "../../sdks/node"));
+const bin = getBinaryPath();
+const d = fs.mkdtempSync(os.tmpdir() + "/vault-");
+execFileSync(bin, ["init", d], { input: "testpassphrase123\n", encoding: "utf-8" });
+execFileSync(bin, ["unlock", d], { input: "testpassphrase123\n", encoding: "utf-8" });
+const client = new SecretsClient(bin);
+client.set(d, "mykey", "myvalue");
+const val = client.get(d, "mykey");
+console.log("get:", val);
+if (!val.includes("myvalue")) throw new Error("value mismatch");
+console.log("OK");
