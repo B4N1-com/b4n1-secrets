@@ -8,6 +8,13 @@
 
 > **📖 Full manual — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · offline, inside the binary: `b4n1-secrets docs`
 
+> **About the npm malware advisory (OSV MAL-2026-22215):** it is a **false positive**.
+> The package is a thin wrapper — no `postinstall`, no network at install time — and the
+> binary contains scanner detection rules that tripped a heuristic. Details, evidence
+> and the filed disputes:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
+
 Sovereign offline vault — committable encrypted secrets.
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](LICENSE)
