@@ -114,7 +114,7 @@ independent (they may be the same, by choice).
 `run` (and `verify`) accept the passphrase from the environment:
 
 ```bash
-B4N1_SECRETS_PASSPHRASE_FILE=/home/you/.config/b4n1/vault.pass   # 0600
+B4N1_SECRETS_PASSPHRASE_FILE=~/.config/b4n1/vault.pass   # 0600
 B4N1_SECRETS_PASSPHRASE=...                                      # or the value
 ```
 
