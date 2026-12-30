@@ -8,6 +8,11 @@
 
 > **📖 الدليل كاملاً — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · غير متصل، داخل الثنائي: `b4n1-secrets docs`
 
+> **حول تنبيه البرمجيات الخبيثة في npm (OSV MAL-2026-22215):** هو **إنذار كاذب**.
+> الحزمة غلاف رقيق — بدون `postinstall`، بدون شبكة أثناء التثبيت — والملف الثُّنائي يحتوي
+> على قواعد كشف الماسح التي فعّلت heuristic. التفاصيل والأدلة والنزاعات المقدمة:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 قبو سيادي غير متصل بالإنترنت — أسرار مشفرة قابلة للالتزام.
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)

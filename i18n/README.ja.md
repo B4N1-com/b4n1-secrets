@@ -8,6 +8,12 @@
 
 > **📖 完全なマニュアル — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · オフライン、バイナリ内: `b4n1-secrets docs`
 
+> **npm マルウェアアドバイザリ (OSV MAL-2026-22215) について:** これは **誤検知**です。
+> パッケージは薄いラッパーで、`postinstall` もインストール時のネットワーク通信もありません。
+> バイナリにはスキャナーの検出ルールが含まれ、ヒューリスティックを誤作動させました。
+> 詳細、証拠、提出した異議:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Sovereign Offline Vault — コミット可能な暗号化されたシークレット。
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)

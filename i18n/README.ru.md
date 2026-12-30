@@ -8,6 +8,12 @@
 
 > **📖 Полное руководство — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · офлайн, внутри двоичного файла: `b4n1-secrets docs`
 
+> **Об уведомлении о вредоносном ПО в npm (OSV MAL-2026-22215):** это **ложное срабатывание**.
+> Пакет — тонкая обёртка: без `postinstall`, без сети во время установки, а бинарный файл
+> содержит правила обнаружения сканера, сработавшие по эвристике. Подробности, доказательства
+> и поданные споры:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Суверенное автономное хранилище — зашифрованные секреты, подлежащие передаче.
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)

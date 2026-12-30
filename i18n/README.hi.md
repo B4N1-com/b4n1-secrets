@@ -8,6 +8,11 @@
 
 > **📖 पूर्ण मैनुअल — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · ऑफ़लाइन, बाइनरी के अंदर: `b4n1-secrets docs`
 
+> **npm मैलवेयर एडवाइज़री (OSV MAL-2026-22215) के बारे में:** यह एक **false positive** है।
+> पैकेज एक पतला wrapper है — कोई `postinstall` नहीं, इंस्टॉल के समय कोई नेटवर्क नहीं — और बाइनरी में
+> स्कैनर डिटेक्शन नियम हैं जिन्होंने एक heuristic ट्रिगर की। विवरण, सबूत और दायर विवाद:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 सॉवरेन ऑफ़लाइन वॉल्ट - प्रतिबद्ध एन्क्रिप्टेड रहस्य।
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)

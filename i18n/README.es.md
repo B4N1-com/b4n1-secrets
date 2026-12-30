@@ -8,6 +8,12 @@
 
 > **📖 Manual completo — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · fuera de línea, dentro del binario: `b4n1-secrets docs`
 
+> **Sobre el aviso de malware de npm (OSV MAL-2026-22215):** es un **falso positivo**.
+> El paquete es un envoltorio fino — sin `postinstall`, sin red en tiempo de instalación — y el
+> binario contiene reglas de detección del scanner que activaron una heurística. Detalles, evidencia
+> y las disputas presentadas:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Bóveda soberana fuera de línea: secretos cifrados comprometibles.
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)

@@ -8,6 +8,11 @@
 
 > **📖 전체 매뉴얼 — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · 오프라인, 바이너리 내부: `b4n1-secrets docs`
 
+> **npm 멀웨어 권고 (OSV MAL-2026-22215)에 대하여:** 이것은 **오탐**입니다.
+> 패키지는 얇은 래퍼로, `postinstall`도 설치 시 네트워크도 없으며, 바이너리에는 스캐너 탐지
+> 규칙이 포함되어 휴리스틱을 오작동시켰습니다. 세부 사항, 증거, 제출된 이의:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Sovereign Offline Vault — 커밋 가능한 암호화된 비밀입니다.
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)

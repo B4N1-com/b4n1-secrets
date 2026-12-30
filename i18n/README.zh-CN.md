@@ -8,6 +8,11 @@
 
 > **📖 完整手册 — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · 离线，在二进制文件内： `b4n1-secrets docs`
 
+> **关于 npm 恶意软件公告 (OSV MAL-2026-22215):** 这是一个 **误报**。
+> 该包是一个薄封装 —— 没有 `postinstall`，安装时没有网络 —— 且二进制文件包含扫描器检测规则，
+> 触发了启发式判断。详情、证据及已提交的争议:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 主权离线保管库——可提交的加密秘密。
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)

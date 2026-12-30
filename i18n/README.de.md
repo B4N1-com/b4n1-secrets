@@ -8,6 +8,12 @@
 
 > **📖 Vollständiges Handbuch — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · offline, innerhalb der Binärdatei: `b4n1-secrets docs`
 
+> **Zum npm-Malware-Hinweis (OSV MAL-2026-22215):** es handelt sich um einen **Fehlalarm**.
+> Das Paket ist ein dünner Wrapper — kein `postinstall`, keine Netzwerkverbindung zur
+> Installationszeit — und die Binärdatei enthält Erkennungsregeln des Scanners, die eine
+> Heuristik ausgelöst haben. Details, Belege und die eingereichten Einsprüche:
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Souveräner Offline-Tresor – übertragbare verschlüsselte Geheimnisse.
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)

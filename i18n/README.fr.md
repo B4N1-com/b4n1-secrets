@@ -8,6 +8,12 @@
 
 > **📖 Manuel complet — [b4n1-com.github.io/b4n1-secrets](https://b4n1-com.github.io/b4n1-secrets/)** · hors ligne, à l'intérieur du binaire : `b4n1-secrets docs`
 
+> **Au sujet de l'avis de malware npm (OSV MAL-2026-22215) :** il s'agit d'un **faux positif**.
+> Le paquet est un fin wrapper — pas de `postinstall`, pas de réseau à l'installation — et le
+> binaire contient des règles de détection du scanner qui ont déclenché une heuristique.
+> Détails, preuves et les contestations déposées :
+> [b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware](https://b4n1.com/en/blog/b4n1-audit-secrets-false-positive-malware/).
+
 Coffre-fort souverain hors ligne : secrets cryptés pouvant être validés.
 
 [![License](https://img.shields.io/badge/license-BUSL--1.1-blue.svg)](../LICENSE)
